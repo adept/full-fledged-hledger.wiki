@@ -1,5 +1,7 @@
 ChangeLog
 
+- 2020-03-18 Docker image includes hledger-interest 1.5.4
+
 - 2020-03-14 Added commandline options to override first, current year and
 	  base directory
 
