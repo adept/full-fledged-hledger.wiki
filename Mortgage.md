@@ -49,7 +49,7 @@ This will print out a document in the journal format, which you can include into
 
 ## Automation
 
-There is a bit of Catch-22 here, though - if generated file is `include`d into your yearly journal, how can you feed it into `hledger-interest`, which is supposed to generate it in the first place?
+There is a bit of Catch-22 here, though - if generated file is `include`d into your yearly journal, how can you feed yearly journal into `hledger-interest` in order to generate the file that is included into yearly journal?
 
 Additionally, interest transactions will modify balance of the mortgage account. What would happen when we run `hledger-interest` second time - would it not be confused by its own transactions?
 
