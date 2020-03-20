@@ -1,4 +1,6 @@
-ChangeLog
+## ChangeLog
+
+- 2020-03-20 Foreing currency section
 
 - 2020-03-18 Docker image includes hledger-interest 1.5.4
 

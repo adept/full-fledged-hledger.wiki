@@ -20,4 +20,4 @@ Modified mortgage-interest script that demonstrates this could be found in [09-r
 
 ## Next steps
 
-To be continued
+Handling [foreign currency](Foreign-currency)

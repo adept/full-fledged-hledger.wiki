@@ -10,4 +10,5 @@
 7. [Investments - easy approach](Investments-easy-approach)
 8. [Mortgages](Mortgage)
 8. [Remortgage](Remortgage)
+9. [Foreign currency](Foreign-currency)
 6. [ChangeLog](Changelog)
