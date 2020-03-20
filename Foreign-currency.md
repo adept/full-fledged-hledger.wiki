@@ -1,7 +1,7 @@
 > Associated directory:
 > [10-foreign-currency](../tree/master/10-foreign-currency)
 
-## Handling transactions in foreign currency: starting simple
+## Handling transactions in foreign currency: a simple case
 
 Let's tackle the most common scenario: most of your transactions (both
 earnings and spendings) are in a single currency (henceforth called
@@ -11,9 +11,9 @@ repository that you've seen so far have all been in GBP (£), and this
 would be our "native" currency, and I will use USD ($) as an example
 of the foreign currency.
 
-In a situation like this you will probably want to think in the native currency
+In a situation like this, you will probably want to think in the native currency
 whenever you are looking at long-term figures (like total annual expenditure), but
-at the same time you would like to know exact amount spent in foreign currency when
+at the same time, you would like to know the exact amount spent in foreign currency when
 you are looking at a particular transaction.
 
 To achieve this, you would have to record the cost of your foreign currency transaction in native currency, like this:
@@ -25,7 +25,7 @@ To achieve this, you would have to record the cost of your foreign currency tran
 
 Note that amount in foreign currency (with native cost) goes on the
 expense account posting - as you will be deducting native currency
-from you bank account.
+from your bank account.
 
 Now `hledger` will report your expenses as `$11.65`, but if you will
 use `--cost` flag, it will use the cost instead and report this item
@@ -40,11 +40,11 @@ to you. It is easy to add "--cost" flag to the appropriate `hledger` invocation 
 
 Now, if we were recording foreign currency transactions, this would be all that you need to do and remember.
 
-But if you want to handle foreign currency transaction as they are reported by your bank, then (in my experience), you will need to do a bit of work first. More often than not banks report foreign currency transactions in a way that does not lend itself to easy handling by `hledger`'s CSV conversion rules. Foreign currency amount (or FX rate) might be tucked away in some sort of free-form description field, and transaction amount will always be reported in the native currency.
+But if you want to handle foreign currency transactions as they are reported by your bank, then (in my experience), you will need to do a bit of work first. More often than not banks report foreign currency transactions in a way that does not lend itself to easy handling by `hledger`'s CSV conversion rules. Foreign currency amount (or FX rate) might be tucked away in some sort of free-form description field, and the transaction amount will always be reported in the native currency.
 
-You might need to do a bit of preprocessing. I found that it is ofter easy to "sacrifice" one of the existing columns to extract foreign currency amount/rate out of the description field. In [10-foreign-currency](../tree/master/10-foreign-currency) I provided an example of how "inconvenient" bank statement might look like, and we will sacrifice "sort code" column to put foreigh currency amount there with the help of `in2csv` script.
+You might need to do a bit of preprocessing. I found that it is ofter easy to "sacrifice" one of the existing columns to extract foreign currency amount/rate out of the description field. In [10-foreign-currency](../tree/master/10-foreign-currency) I provided an example of how "inconvenient" bank statement might look like, and we will sacrifice "sort code" column to put foreign currency amount there with the help of `in2csv` script.
 
-After that it is simply the matter of producing suitable CSV conversion rules so that foreign currency amount will be used as transaction amount, and transaction amount will become the price:
+After that, it is simply the matter of producing suitable CSV conversion rules so that foreign currency amount will be used as the transaction amount, and transaction amount will become the price:
 ```
 if
 FOREIGN CCY
