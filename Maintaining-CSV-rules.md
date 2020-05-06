@@ -28,7 +28,7 @@ ignored. The pipe was chosen as a separator because it is very unlikely to appea
 
 For example:
 ```
-EMPLOYER INC|imcome:employer
+EMPLOYER INC|income:employer
 TRANSFER|assets:Lloyds:transfers
 WAITROSE|expenses:groceries|weekly shopping
 ```
