@@ -1,5 +1,8 @@
 ## ChangeLog
 
+- 2020-06-04 Using "stack script" in all export.sh, new docker image
+	  (using haskell 8.8.3)
+
 - 2020-03-20 Foreing currency section
 
 - 2020-03-18 Docker image includes hledger-interest 1.5.4
