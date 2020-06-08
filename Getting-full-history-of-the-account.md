@@ -95,6 +95,8 @@ Luckily, set of reports that `export.hs` will generate for the year
 
 Lets modify `2015.journal` to include opening balances from the end of
 2014:
+
+`$ cat 2015.journal`
 ```
 include ./export/2015-opening.journal
 include ./import/lloyds/journal/99966633_20171224_2042.journal
@@ -116,6 +118,8 @@ This is where `export/2014-closing.journal` would come into play -- it
 contains a transaction which zeroes out all assets and liabilities (vs
 `equity:closing balances` account) which could be included right
 before the start of year 2015. Lets modify `all.journal`:
+
+`$ cat all.journal`
 ```
 include 2014.journal
 include ./export/2014-closing.journal
@@ -149,27 +153,35 @@ defaultCurrentYear = 2017
 
 Now, if you run `export.sh`, all new statements will be converted and
 report files for years 2014 - 2016 will be generated:
+
+`$ tree export`
 ```
 export
 ├── 2014-all.journal
 ├── 2014-balance-sheet.txt
+├── 2014-cash-flow.txt
 ├── 2014-closing.journal
 ├── 2014-income-expenses.txt
 ├── 2015-all.journal
 ├── 2015-balance-sheet.txt
+├── 2015-cash-flow.txt
 ├── 2015-closing.journal
 ├── 2015-income-expenses.txt
 ├── 2015-opening.journal
 ├── 2016-all.journal
 ├── 2016-balance-sheet.txt
+├── 2016-cash-flow.txt
 ├── 2016-closing.journal
 ├── 2016-income-expenses.txt
 ├── 2016-opening.journal
 ├── 2017-all.journal
 ├── 2017-balance-sheet.txt
-├── 2017-closing.journal
+├── 2017-cash-flow.txt
 ├── 2017-income-expenses.txt
-└── 2017-opening.journal
+├── 2017-opening.journal
+└── export.hs
+
+0 directories, 23 files
 ```
 
 Remember to put them all under version control!
@@ -214,8 +226,8 @@ This is how everything should work at this point:
 +---------------+     |   | |                  |   | |                   |   | |
  | |                  |   | |                  |   | |                   |   | |
  | v                  |   | v                  |   | v                   |   | v
- | reports            |   | reports            |   | reports             |   | reports
- | closing of 2014    |   | closing of 2015    |   | closing of 2016     |   |
+ | export/            |   | export/            |   | export/             |   | export/
+ |  closing of 2014   |   |  closing of 2015   |   |  closing of 2016    |   |
  |   + +              |   |   + +              |   |   + +               |   |
  |   | |              +   |   | |              +   |   | |               +   |
  |   | +->opening of 2015 |   | +->opening of 2016 |   | +->opening of 2017  |
