@@ -25,27 +25,60 @@ YYYY-MM-DD  Taking out the mortgage
   expenses:fees         Z
 ```
 
-If fees are not included in the mortgage, you can either record them in a separate transaction or add more postings:
+Let's say that in our example house will cost £1000, downpayment is £150 and fees are £5, so our principal is going to be £1000-£150+£5=£855, and it is going to be lent to us with interest rate of 2%:
+
+`$ hledger -f all.journal print liabilities:mortgage 'desc:Taking'`
 ```
-YYYY-MM-DD  Taking out the mortgage
-  assets:bank           -Y ; downpayment
-  assets:bank           -Z ; fees
-  liabilities:mortgage
-  assets:house          X
-  expenses:fees         Z
+2014-01-02 Taking out mortgage to buy a house for £1000 (£150 downpayment, £5 opening fee, included in mortgage, 2% rate)
+    assets:cash                  £-150.00
+    expenses:mortage fees           £5.00
+    liabilities:mortgage
+    assets:house                 £1000.00
+
 ```
 
 ## Computing capital payments
 
-Now you need to run `hledger-interest` on `liabilities:mortgage` account, telling it to take interest payments out of `expenses:house:mortgage interest` and back into `liabilities:mortgage` (warning: `--source` and `--target` semantics seems a bit opposite to what one would expect):
+Let's say that mortgage payments come out of your primary bank account and you record them as coming into `liabilities:mortgage`, like this:
+
+`$ hledger -f all.journal print 'liabilities:mortgage' 'payee:HSBC'`
 ```
-hledger-interest liabilities:mortgage \
-   --source='expenses:house:mortgage interest' \
-   --target='liabilities:mortgage' \
-   --annual=<rate, use 0.03 for 3% etc>
+2014-03-31 (BGC) HSBC
+    assets:Lloyds:current        £-100.00 = £773.72
+    liabilities:mortgage
+
+2015-03-31 (BGC) HSBC
+    assets:Lloyds:current        £-100.00 = £1253.72
+    liabilities:mortgage
+
+2016-03-31 (BGC) HSBC
+    assets:Lloyds:current        £-100.00 = £1203.72
+    liabilities:mortgage
+
+2017-03-31 (BGC) HSBC
+    assets:Lloyds:current        £-100.00 = £1093.72
+    liabilities:mortgage
+
 ```
 
-This will print out a document in the journal format, which you can include into the appropriate yearly file.
+This will look like a full amount of those payments reduce your mortgage amount, which is not right. We want to compute the amount of mortgage interest included in those payments and "move it" our of `liabilities:mortgage` into, let's say `expenses:house:mortgage interest` to properly reduce the amount of our principal.
+
+We can use `hledger-interest` for this (warning: `--source` and `--target` semantics seems a bit opposite to what one would expect as we are talking about a loan, not an investment):
+`$ hledger-interest -f 2014.journal --source='expenses:mortgage interest' --target=liabilities:mortgage --annual=0.02 --act liabilities:mortgage -q`
+```
+2014/03/31 2% interest for £-855.00 over 88 days
+    liabilities:mortgage                £-4.12
+    expenses:mortgage interest           £4.12
+
+2014/12/31 2% interest for £-763.24 over 275 days
+    liabilities:mortgage               £-11.50
+    expenses:mortgage interest          £11.50
+
+```
+
+As you can see, given that our first payment occurs on 2014-03-31, `hledger-interest` computed the amount of interest accrued on our principal of £855 over 88 days that passed since mortgage was taken and increased amount of mortgage by the amount of interest, which would lead to a proper reduction of the principal amount once our payment of £100 lands in `liabilities:mortgage`.
+
+Now we can save these transactions into a journal file which could be included into the appropriate yearly file.
 
 ## Automation
 
