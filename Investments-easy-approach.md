@@ -35,6 +35,28 @@ This way you record and track cash value of your investment, without
 bothering to record exact nature or structure of it (which shares, how
 many, ...).
 
+Let's add a pension account to our setup, with periodic contributions going out of current account, like this:
+
+`$ hledger -f all.journal print assets:pension 'not:acct:(virtual|equity)'`
+```
+2014-05-01 (BP) AVIVA
+    assets:Lloyds:current        £-100.00 = £600.00
+    assets:pension:aviva
+
+2015-05-01 (BP) AVIVA
+    assets:Lloyds:current        £-100.00 = £650.00
+    assets:pension:aviva
+
+2016-05-01 (BP) AVIVA
+    assets:Lloyds:current        £-100.00 = £100.00
+    assets:pension:aviva
+
+2017-05-01 (BP) AVIVA
+    assets:Lloyds:current        £-100.00 = £986.93
+    assets:pension:aviva
+
+```
+
 ## Recording valuations
 
 Recording valuations could be a conundrum. After all, value of
@@ -50,10 +72,40 @@ it easier when it does not mix with all the opening/closing balance
 transactions that occur in `equity`. For my examples, I will be using
 `virtual:unrealized pnl` as the account that balances your valuation
 transactions, like this:
+
+`$ hledger -f all.journal print "virtual:unrealized pnl"`
 ```
-2017/04/01 Current pension valuation
-    assets:pension:aviva        = £1023
+2014-12-31 pension valuation
+    assets:pension:aviva       = £102.34
     virtual:unrealized pnl
+
+2015-12-31 pension valuation
+    assets:pension:aviva       = £204.41
+    virtual:unrealized pnl
+
+2016-12-31 pension valuation
+    assets:pension:aviva       = £308.27
+    virtual:unrealized pnl
+
+2017-06-30 pension valuation
+    assets:pension:aviva       = £411.03
+    virtual:unrealized pnl
+
+```
+
+Now, if you look at the `register` of your pension account, you can see that valuations capture
+the increate in value of your pension:
+
+`$ hledger -f all.journal register -w 80 assets:pension 'not:desc:(opening|closing)'`
+```
+2014-05-01 AVIVA                assets:pension:aviva       £100.00       £100.00
+2014-12-31 pension valuation    assets:pension:aviva         £2.34       £102.34
+2015-05-01 AVIVA                assets:pension:aviva       £100.00       £202.34
+2015-12-31 pension valuation    assets:pension:aviva         £2.07       £204.41
+2016-05-01 AVIVA                assets:pension:aviva       £100.00       £304.41
+2016-12-31 pension valuation    assets:pension:aviva         £3.86       £308.27
+2017-05-01 AVIVA                assets:pension:aviva       £100.00       £408.27
+2017-06-30 pension valuation    assets:pension:aviva         £2.76       £411.03
 ```
 
 ## Computing return on investment
@@ -91,6 +143,18 @@ Good description of differences between IRR and TWR can be found in
 [this article](http://www.merriman.com/investing-101/performance-time-weighted-return-vs-internal-rate-of-return/),
 and in Investopedia (check references below).
 
+We can now run `hledger roi` to find out both rates of return for our toy pension example:
+
+`$ hledger roi -f all.journal --investment 'acct:assets:pension not:acct:equity' --pnl 'acct:virtual:unrealized not:acct:equity'`
+```
++---++------------+------------++---------------+----------+-------------+-------++-------+-------+
+|   ||      Begin |        End || Value (begin) | Cashflow | Value (end) |   PnL ||   IRR |   TWR |
++===++============+============++===============+==========+=============+=======++=======+=======+
+| 1 || 2014-05-01 | 2017-06-30 ||             0 |   400.00 |      411.03 | 11.03 || 1.63% | 1.68% |
++---++------------+------------++---------------+----------+-------------+-------++-------+-------+
+
+```
+
 ## Choosing a period
 
 I found it most helpful to have rate of return reported for the whole
@@ -98,7 +162,21 @@ period of investment and (if you invest for sufficiently long period)
 also have yearly numbers to be able to see whether you had "good year"
 or "bad year".
 
-Luckily, simply adding `-Y` to your `hledger roi` gives you yearly breakdown.
+Luckily, simply adding `-Y` to your `hledger roi` gives you yearly breakdown, and we can see that 2014 was the best year so far:
+
+`$ hledger roi -f all.journal --investment 'acct:assets:pension not:acct:equity' --pnl 'acct:virtual:unrealized not:acct:equity' -Y`
+```
++---++------------+------------++---------------+----------+-------------+------++-------+-------+
+|   ||      Begin |        End || Value (begin) | Cashflow | Value (end) |  PnL ||   IRR |   TWR |
++===++============+============++===============+==========+=============+======++=======+=======+
+| 1 || 2014-01-01 | 2014-12-31 ||             0 |   100.00 |      102.34 | 2.34 || 3.51% | 2.34% |
+| 2 || 2015-01-01 | 2015-12-31 ||        102.34 |   100.00 |      204.41 | 2.07 || 1.22% | 1.02% |
+| 3 || 2016-01-01 | 2016-12-31 ||        204.41 |   100.00 |      308.27 | 3.86 || 1.42% | 1.27% |
+| 4 || 2017-01-01 | 2017-12-31 ||        308.27 |   100.00 |      411.03 | 2.76 || 0.74% | 0.68% |
++---++------------+------------++---------------+----------+-------------+------++-------+-------+
+
+```
+
 
 ## Let automate this
 
