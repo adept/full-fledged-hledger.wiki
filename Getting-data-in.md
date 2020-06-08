@@ -11,7 +11,20 @@ import older statements later (this would be covered in later
 chapters). For now, let's save that single statement in
 `./import/<institution name>/in`. For example, my current account was
 once with Lloyds and so their statements will go into
-`./import/lloyds/in/{filename}.csv`. From now on I will keep using Lloyds as an example.
+`./import/lloyds/in/{filename}.csv`.
+
+From now on I will keep using Lloyds as an example, and we will start with a simple CSV statement:
+
+`$ cat import/lloyds/in/99966633_20171223_1844.csv`
+```
+Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance,
+01/05/2017,BP,'12-34-56,99966633,AVIVA,100,,986.93
+07/04/2017,BP,'12-34-56,99966633,OASIS COFFEE ,2.76,,1086.93
+07/04/2017,DEB,'12-34-56,99966633,WAITROSE,5.24,,1089.69
+01/04/2017,,'12-34-56,99966633,INTEREST (NET) ,,1.21,1094.93
+31/03/2017,BGC,'12-34-56,99966633,HSBC,100,,1093.72
+30/03/2017,BGC,'12-34-56,99966633,EMPLOYER INC,,1093.72,1193.72
+```
 
 ## Downloading files and statement periods
 
@@ -42,6 +55,8 @@ spaces from the description field and replace numeric account names
 with human-readable ones -- even though it is not necessary to import
 my sample file, I want to demonstrate how clean-up script could be
 written and ran. Lets place the clean-up script in `./import/lloyds/in2csv`:
+
+`$ cat import/lloyds/in2csv`
 ```
 #!/bin/bash
 sed -e 's/  +/ /g; s/,99966633,/,assets:Lloyds:current,/' < "$1"
@@ -52,10 +67,13 @@ command (place them in `./import/lloyds/lloyds.rules`) and a script
 that can use these rules to print out converted `journal` file. Place
 it in `./import/lloyds/in/csv2journal`. Usually, it is as simple as
 this:
+
+`$ cat import/lloyds/csv2journal`
 ```
 #!/bin/bash
 hledger print --rules-file lloyds.rules -f "$1"
 ```
+
 
 ## Automating the conversion
 
@@ -90,11 +108,13 @@ Most probably your account was not opened in 2017. If your account
 already had some balance on 1st Jan 2017, you will need to record this
 in your journal. As with all other manual transactions, you will put
 this in the top-level yearly file, in this case, it is `2017.journal`: 
+
+`$ hledger -f 2017.journal print 'desc:opening'`
 ```
-;; Opening balances
-2017/01/01 opening balances
-  assets:Lloyds:current    = £100
-  equity:opening balances
+2017-01-01 opening balances
+    assets:Lloyds:current       = £100.00
+    equity:opening balances
+
 ```
 
 Make sure you use `equity:opening balances` as this is an account that
@@ -110,7 +130,11 @@ and to `.journal`.
 Here is a crucial bit: instead of copying the contents of that file
 into your journal for the current year, lets just `include` it, so now your
  `2017.journal` will look like this:
+
+`$ cat 2017.journal`
 ```
+;; This journal is for the current year
+
 ;; Opening balances
 2017/01/01 opening balances
   assets:Lloyds:current    = £100
@@ -169,6 +193,38 @@ extraDeps file
 Build rules automatically add `in2csv` and `csv2journal` as
 dependencies to the files they produce, so any changes in those
 scripts will cause all relevant outputs to be regenerated.
+
+## Where we are now
+
+At this point, our little project looks like this:
+
+`$ tree`
+```
+.
+├── 2017.journal
+├── all.journal
+├── export
+│   ├── 2017-all.journal
+│   ├── 2017-balance-sheet.txt
+│   ├── 2017-cash-flow.txt
+│   ├── 2017-income-expenses.txt
+│   └── export.hs
+├── export.sh
+├── import
+│   └── lloyds
+│       ├── csv
+│       │   └── 99966633_20171223_1844.csv
+│       ├── csv2journal
+│       ├── in
+│       │   └── 99966633_20171223_1844.csv
+│       ├── in2csv
+│       ├── journal
+│       │   └── 99966633_20171223_1844.journal
+│       └── lloyds.rules
+└── README.md
+
+6 directories, 15 files
+```
 
 ## Next steps
 

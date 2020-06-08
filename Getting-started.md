@@ -36,17 +36,15 @@ current year and list of reports you want to generate.
 ## Lets run it!
 
 Now run `./export.sh`, and a bunch of files would be generated in `./export`:
+
 ```
 export
 ├── 2017-all.journal           - a list of all transactions for the year, to simplify review
 │                                and double-checking
 ├── 2017-balance-sheet.txt     - balance sheet for the end of the year, showing your assets
 │                                and liabilities
-├── 2017-closing.journal       - closing balances of all assets and liabilities accounts
 ├── 2017-cash-flow.txt         - cash flow report for the year
 ├── 2017-income-expenses.txt   - income and expense report for the year
-├── 2017-unknown.journal       - journal of all transactions in "unknown" accounts,
-│                                for further review.
 └── export.hs                  - Shake build script that describes how these reports
                                  are generated
 ```
@@ -60,7 +58,6 @@ As you can see, your current journal is empty and reports reflect
 this - they would show that various totals are zero and pretty much
 nothing else. Commit all of them into the version control system of your
 choice.
-
 
 ## Next steps
 

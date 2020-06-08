@@ -64,6 +64,7 @@ Let's say that mortgage payments come out of your primary bank account and you r
 This will look like a full amount of those payments reduce your mortgage amount, which is not right. We want to compute the amount of mortgage interest included in those payments and "move it" our of `liabilities:mortgage` into, let's say `expenses:house:mortgage interest` to properly reduce the amount of our principal.
 
 We can use `hledger-interest` for this (warning: `--source` and `--target` semantics seems a bit opposite to what one would expect as we are talking about a loan, not an investment):
+
 `$ hledger-interest -f 2014.journal --source='expenses:mortgage interest' --target=liabilities:mortgage --annual=0.02 --act liabilities:mortgage -q`
 ```
 2014/03/31 2% interest for £-855.00 over 88 days
