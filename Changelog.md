@@ -1,5 +1,7 @@
 ## ChangeLog
 
+- 2020-06-08 Updated for hledger 1.18
+
 - 2020-06-04 Using "stack script" in all export.sh, new docker image
 	  (using haskell 8.8.3)
 
