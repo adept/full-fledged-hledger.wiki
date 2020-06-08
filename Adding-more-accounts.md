@@ -74,16 +74,25 @@ the savings account statement will generate a transaction moving funds
 from `transfers` to `assets:Lloyds:savings`.
 
 From the `transfers` perspective, money will move in and out, and the account will be left flat:
-```
-; In current account statement
-2017-12-02 Transfer to savings
-   assets:Lloyds:current  $-500
-   assets:Lloyds:transfers
 
-; In the savings account statement
-2017-12-02 Transfer from current
-   assets:Lloyds:savings  $500
-   assets:Lloyds:transfers
+`$ hledger -f all.journal print transfers`
+```
+2015-04-07 (DEB) TRANSFER TO 12345678
+    assets:Lloyds:current          £-500.00 = £753.72
+    assets:Lloyds:transfers
+
+2015-04-07 (DEB) TRANSFER FROM 99966633
+    assets:Lloyds:savings           £500.00 = £500.00
+    assets:Lloyds:transfers
+
+2016-04-09 (DEB) TRANSFER TO 12345678
+    assets:Lloyds:current         £-1000.00 = £200.00
+    assets:Lloyds:transfers
+
+2016-04-09 (DEB) TRANSFER FROM 99966633
+    assets:Lloyds:savings          £1000.00 = £1500.00
+    assets:Lloyds:transfers
+
 ```
 
 This requires small changes changes to the rules file and conversion scripts
