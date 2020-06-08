@@ -42,13 +42,87 @@ Now, if we were recording foreign currency transactions, this would be all that 
 
 But if you want to handle foreign currency transactions as they are reported by your bank, then (in my experience), you will need to do a bit of work first. More often than not banks report foreign currency transactions in a way that does not lend itself to easy handling by `hledger`'s CSV conversion rules. Foreign currency amount (or FX rate) might be tucked away in some sort of free-form description field, and the transaction amount will always be reported in the native currency.
 
-You might need to do a bit of preprocessing. I found that it is ofter easy to "sacrifice" one of the existing columns to extract foreign currency amount/rate out of the description field. In [10-foreign-currency](../tree/master/10-foreign-currency) I provided an example of how "inconvenient" bank statement might look like, and we will sacrifice "sort code" column to put foreign currency amount there with the help of `in2csv` script.
+You might need to do a bit of preprocessing. I found that it is ofter easy to "sacrifice" one of the existing columns to extract foreign currency amount/rate out of the description field. In [10-foreign-currency](../tree/master/10-foreign-currency) I provided an example of how "inconvenient" bank statement might look like:
 
-After that, it is simply the matter of producing suitable CSV conversion rules so that foreign currency amount will be used as the transaction amount, and transaction amount will become the price:
+`$ cat import/lloyds/in/99966633_20171224_2043.csv`
+```
+Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance,
+01/05/2016,BP,'12-34-56,99966633,AVIVA,100,,100
+09/04/2016,DEB,'12-34-56,99966633,TRANSFER TO 12345678,1000,,200.0
+07/04/2016,BP,'12-34-56,99966633,OASIS COFFEE ,3.72,,1200.00
+05/04/2016,FOREIGN CCY $6.40,'12-34-56,99966633,WIKIMEDIA,5,,1203.72
+02/04/2016,FOREIGN CCY $7.68,'12-34-56,99966633,HLEDGER,6,,1208.72
+31/03/2016,BGC,'12-34-56,99966633,HSBC,100,,1214.72
+30/03/2016,BGC,'12-34-56,99966633,EMPLOYER INC,,664.72,1314.72
+```
+
+Here the foreign currency amount is embedded into `Transaction code` field. We will sacrifice "sort code" column to put foreign currency amount there with the help of `in2csv` script:
+
+`$ cat import/lloyds/in2csv`
+```
+#!/bin/bash
+sed -e 's/  +/ /g; s/,99966633,/,assets:Lloyds:current,/; s/,12345678,/,assets:Lloyds:savings,/; s/FOREIGN CCY \([^,]*\),[^,]*/FOREIGN CCY,\1/' < "$1"
+```
+
+After cleanup, csv file is more parseable:
+
+`$ cat import/lloyds/csv/99966633_20171224_2043.csv`
+```
+Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance,
+01/05/2016,BP,'12-34-56,assets:Lloyds:current,AVIVA,100,,100
+09/04/2016,DEB,'12-34-56,assets:Lloyds:current,TRANSFER TO 12345678,1000,,200.0
+07/04/2016,BP,'12-34-56,assets:Lloyds:current,OASIS COFFEE ,3.72,,1200.00
+05/04/2016,FOREIGN CCY,$6.40,assets:Lloyds:current,WIKIMEDIA,5,,1203.72
+02/04/2016,FOREIGN CCY,$7.68,assets:Lloyds:current,HLEDGER,6,,1208.72
+31/03/2016,BGC,'12-34-56,assets:Lloyds:current,HSBC,100,,1214.72
+30/03/2016,BGC,'12-34-56,assets:Lloyds:current,EMPLOYER INC,,664.72,1314.72
+```
+
+Now it is simply the matter of producing suitable CSV conversion rules so that foreign currency amount will be used as the transaction amount, and transaction amount will become the price:
 ```
 if
 FOREIGN CCY
   amount2  %sortcode @@ £%amount1-out
+```
+
+With this rule, converted transactions will have proper prices:
+
+`$ hledger -f all.journal print code:FOREIGN`
+```
+2016-04-02 (FOREIGN CCY) HLEDGER
+    assets:Lloyds:current          £-6.00 = £1208.72
+    expenses:donations        $7.68 @@ £6
+
+2016-04-05 (FOREIGN CCY) WIKIMEDIA
+    assets:Lloyds:current          £-5.00 = £1203.72
+    expenses:donations        $6.40 @@ £5
+
+```
+
+And now we can see our expenses in the currencies that were spent:
+
+`$ hledger -f 2016.journal balance expenses`
+```
+              $14.08          
+              £14.73  expenses
+               £3.72    coffee
+              $14.08    donations
+              £11.01    mortgage interest
+--------------------
+              $14.08
+              £14.73
+```
+
+... or in the native currency:
+
+`$ hledger -f 2016.journal balance expenses --cost`
+```
+              £25.73  expenses
+               £3.72    coffee
+              £11.00    donations
+              £11.01    mortgage interest
+--------------------
+              £25.73
 ```
 
 And that's it!

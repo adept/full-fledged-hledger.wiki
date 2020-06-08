@@ -10,8 +10,8 @@ prospect of sorting them all out does not look appealing (and looks
 very time consuming).
 
 But remember: the goal is *eventual* consistency. You can do as much
-(or as little) as you want at any point in time, and continue to
-improve them over time in small increments.
+(or as little) cleanup as you want at any point in time, and continue to
+improve things over time in small increments.
 
 ## Known unknowns
 
