@@ -36,6 +36,26 @@ I wrote a simple and rough script `resolve.sh` that does exactly this. Here is h
 
 ![resolve.sh in action](resolve.gif)
 
+Session shown above will create new rules in `rules.psv` and after you run `export.sh` we can check that they work:
+
+`$ tail -n5 import/lloyds/rules.psv`
+```
+HSBC|liabilities:mortgage
+WIKIMEDIA|expenses:donations
+HLEDGER|expenses:donations
+COSTA COFFEE|expenses:coffee|Regular place was closed
+TESCO GROCERIES|expenses:groceries|
+```
+
+`$ hledger -f all.journal print desc:COSTA`
+```
+2017-05-03 (BP) COSTA COFFEE  ; Regular place was closed
+    assets:Lloyds:current          £-2.43 = £984.50
+    expenses:coffee
+
+```
+
+
 ## Next steps
 
 To be continued!
