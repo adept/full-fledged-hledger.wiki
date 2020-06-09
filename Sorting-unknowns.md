@@ -32,7 +32,7 @@ This would allow you to create future-proof rules that have a chance to capture 
 
 5. Now we have enough information to add `<regexp>|<account>|<comment>` to appropriate `rules.psv` and move one to the next unclassified transaction
 
-I wrote a simple and rough script `resolve.sh` that does exactly this. Here is how it looks like, applied to our toy project where we have exactly two unclassified transactions:
+I wrote a simple and rough script [`resolve.sh`](../tree/master/11-sorting-unknowns/resolve.sh) that does exactly this. Here is how it looks like, applied to our toy project where we have exactly two unclassified transactions:
 
 ![resolve.sh in action](resolve.gif)
 
