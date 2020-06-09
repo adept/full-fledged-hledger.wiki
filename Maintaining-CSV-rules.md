@@ -17,7 +17,7 @@ PATTERN
 
 My solution to this was to write rules in a simple pipe-separated
 file, and have a rule that preprocesses them into the format suitable for
-hledger.
+hledger with simple [AWK script](../tree/master/06-maintaining-lots-of-csv-rules/import/psv-to-rules.awk).
 
 The file would have the following format:
 ```
