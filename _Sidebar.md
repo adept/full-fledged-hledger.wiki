@@ -11,4 +11,5 @@
 8. [Mortgages](Mortgage)
 8. [Remortgage](Remortgage)
 9. [Foreign currency](Foreign-currency)
+9. [Sorting unknowns](Sorting-unknowns)
 6. [ChangeLog](Changelog)

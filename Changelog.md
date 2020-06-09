@@ -1,5 +1,7 @@
 ## ChangeLog
 
+- 2020-06-09 Section on sortin `expenses:unknown`
+
 - 2020-06-08 Updated for hledger 1.18, hledger commands + outputs added to
 	  lots of wiki pages
 

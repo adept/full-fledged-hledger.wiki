@@ -129,4 +129,4 @@ And that's it!
 
 ## Next steps
 
-To be continued
+Let's deal with those pesky `expenses:unknown` transaction quicky and efficiently. In the next chapter, we are [sorting "unknowns"](Sorting-unknowns).
