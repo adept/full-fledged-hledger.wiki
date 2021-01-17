@@ -8,7 +8,7 @@ want it to be. But in the spirit of "eventual consistency" let's start
 simple and add more details later.
 
 At this point, exact nature of your investment is not that important.
-It could be a savings account, brockerage account with some shares in
+It could be a savings account, brokerage account with some shares in
 it, your pension, etc. We are going to assume a couple of basic
 things:
 
