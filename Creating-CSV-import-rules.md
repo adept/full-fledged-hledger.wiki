@@ -2,7 +2,7 @@
 > [05-creating-csv-import-rules](../tree/master/05-creating-csv-import-rules)
 
 If you follow along with the evolution of the sample directory, you
-know that currently all expenses are being sent in a sinlge top-level
+know that currently all expenses are being sent in a single top-level
 account called `expenses:unknown`. This is obviously not good enough. 
 
 Moreover, if you have just imported several years of transactions, the
