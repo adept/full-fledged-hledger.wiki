@@ -82,15 +82,15 @@ From the `transfers` perspective, money will move in and out, and the account wi
     assets:Lloyds:transfers
 
 2015-04-07 (DEB) TRANSFER FROM 99966633
-    assets:Lloyds:savings           £500.00 = £500.00
+    assets:Lloyds:savings           £500.00 = £500
     assets:Lloyds:transfers
 
 2016-04-09 (DEB) TRANSFER TO 12345678
-    assets:Lloyds:current         £-1000.00 = £200.00
+    assets:Lloyds:current         £-1000.00 = £200.0
     assets:Lloyds:transfers
 
 2016-04-09 (DEB) TRANSFER FROM 99966633
-    assets:Lloyds:savings          £1000.00 = £1500.00
+    assets:Lloyds:savings          £1000.00 = £1500.0
     assets:Lloyds:transfers
 
 ```

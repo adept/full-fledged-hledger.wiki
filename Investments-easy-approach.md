@@ -40,15 +40,15 @@ Let's add a pension account to our setup, with periodic contributions going out 
 `$ hledger -f all.journal print assets:pension 'not:acct:(virtual|equity)'`
 ```
 2014-05-01 (BP) AVIVA
-    assets:Lloyds:current        £-100.00 = £600.00
+    assets:Lloyds:current        £-100.00 = £600
     assets:pension:aviva
 
 2015-05-01 (BP) AVIVA
-    assets:Lloyds:current        £-100.00 = £650.00
+    assets:Lloyds:current        £-100.00 = £650
     assets:pension:aviva
 
 2016-05-01 (BP) AVIVA
-    assets:Lloyds:current        £-100.00 = £100.00
+    assets:Lloyds:current        £-100.00 = £100
     assets:pension:aviva
 
 2017-05-01 (BP) AVIVA
@@ -76,19 +76,19 @@ transactions, like this:
 `$ hledger -f all.journal print "virtual:unrealized pnl"`
 ```
 2014-12-31 pension valuation
-    assets:pension:aviva       = £102.34
+    assets:pension:aviva                   = £102.34
     virtual:unrealized pnl
 
 2015-12-31 pension valuation
-    assets:pension:aviva       = £204.41
+    assets:pension:aviva                   = £204.41
     virtual:unrealized pnl
 
 2016-12-31 pension valuation
-    assets:pension:aviva       = £308.27
+    assets:pension:aviva                   = £308.27
     virtual:unrealized pnl
 
 2017-06-30 pension valuation
-    assets:pension:aviva       = £411.03
+    assets:pension:aviva                   = £411.03
     virtual:unrealized pnl
 
 ```
@@ -147,11 +147,11 @@ We can now run `hledger roi` to find out both rates of return for our toy pensio
 
 `$ hledger roi -f all.journal --investment 'acct:assets:pension not:acct:equity' --pnl 'acct:virtual:unrealized not:acct:equity'`
 ```
-+---++------------+------------++---------------+----------+-------------+-------++-------+-------+
-|   ||      Begin |        End || Value (begin) | Cashflow | Value (end) |   PnL ||   IRR |   TWR |
-+===++============+============++===============+==========+=============+=======++=======+=======+
-| 1 || 2014-05-01 | 2017-06-30 ||             0 |   400.00 |      411.03 | 11.03 || 1.63% | 1.68% |
-+---++------------+------------++---------------+----------+-------------+-------++-------+-------+
++---++------------+------------++---------------+----------+-------------+--------++-------+-------+
+|   ||      Begin |        End || Value (begin) | Cashflow | Value (end) |    PnL ||   IRR |   TWR |
++===++============+============++===============+==========+=============+========++=======+=======+
+| 1 || 2014-05-01 | 2017-06-30 ||             0 |  £400.00 |     £411.03 | £11.03 || 1.63% | 1.68% |
++---++------------+------------++---------------+----------+-------------+--------++-------+-------+
 
 ```
 
@@ -166,14 +166,14 @@ Luckily, simply adding `-Y` to your `hledger roi` gives you yearly breakdown, an
 
 `$ hledger roi -f all.journal --investment 'acct:assets:pension not:acct:equity' --pnl 'acct:virtual:unrealized not:acct:equity' -Y`
 ```
-+---++------------+------------++---------------+----------+-------------+------++-------+-------+
-|   ||      Begin |        End || Value (begin) | Cashflow | Value (end) |  PnL ||   IRR |   TWR |
-+===++============+============++===============+==========+=============+======++=======+=======+
-| 1 || 2014-01-01 | 2014-12-31 ||             0 |   100.00 |      102.34 | 2.34 || 3.51% | 2.34% |
-| 2 || 2015-01-01 | 2015-12-31 ||        102.34 |   100.00 |      204.41 | 2.07 || 1.22% | 1.02% |
-| 3 || 2016-01-01 | 2016-12-31 ||        204.41 |   100.00 |      308.27 | 3.86 || 1.42% | 1.27% |
-| 4 || 2017-01-01 | 2017-12-31 ||        308.27 |   100.00 |      411.03 | 2.76 || 0.74% | 0.68% |
-+---++------------+------------++---------------+----------+-------------+------++-------+-------+
++---++------------+------------++---------------+----------+-------------+-------++-------+-------+
+|   ||      Begin |        End || Value (begin) | Cashflow | Value (end) |   PnL ||   IRR |   TWR |
++===++============+============++===============+==========+=============+=======++=======+=======+
+| 1 || 2014-01-01 | 2014-12-31 ||             0 |  £100.00 |     £102.34 | £2.34 || 3.51% | 2.34% |
+| 2 || 2015-01-01 | 2015-12-31 ||       £102.34 |  £100.00 |     £204.41 | £2.07 || 1.22% | 1.02% |
+| 3 || 2016-01-01 | 2016-12-31 ||       £204.41 |  £100.00 |     £308.27 | £3.86 || 1.42% | 1.27% |
+| 4 || 2017-01-01 | 2017-12-31 ||       £308.27 |  £100.00 |     £411.03 | £2.76 || 0.74% | 0.68% |
++---++------------+------------++---------------+----------+-------------+-------++-------+-------+
 
 ```
 

@@ -112,7 +112,7 @@ this in the top-level yearly file, in this case, it is `2017.journal`:
 `$ hledger -f 2017.journal print 'desc:opening'`
 ```
 2017-01-01 opening balances
-    assets:Lloyds:current       = £100.00
+    assets:Lloyds:current                   = £100
     equity:opening balances
 
 ```

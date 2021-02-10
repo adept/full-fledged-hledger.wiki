@@ -103,26 +103,23 @@ And now we can see our expenses in the currencies that were spent:
 
 `$ hledger -f 2016.journal balance expenses`
 ```
-              $14.08          
-              £14.73  expenses
-               £3.72    coffee
-              $14.08    donations
-              £11.01    mortgage interest
+               £3.72  expenses:coffee
+              $14.08  expenses:donations
+              £11.01  expenses:mortgage interest
 --------------------
               $14.08
-              £14.73
+              £14.73  
 ```
 
 ... or in the native currency:
 
 `$ hledger -f 2016.journal balance expenses --cost`
 ```
-              £25.73  expenses
-               £3.72    coffee
-              £11.00    donations
-              £11.01    mortgage interest
+               £3.72  expenses:coffee
+              £11.00  expenses:donations
+              £11.01  expenses:mortgage interest
 --------------------
-              £25.73
+              £25.73  
 ```
 
 And that's it!
