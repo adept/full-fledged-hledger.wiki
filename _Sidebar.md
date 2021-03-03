@@ -12,4 +12,5 @@
 9. [Remortgage](Remortgage)
 10. [Foreign currency](Foreign-currency)
 11. [Sorting unknowns](Sorting-unknowns)
-12. [ChangeLog](Changelog)
+12. [Hyperspecific rules](Hyperspecific-rules)
+13. [ChangeLog](Changelog)

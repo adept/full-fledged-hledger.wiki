@@ -58,4 +58,4 @@ TESCO GROCERIES|expenses:groceries|
 
 ## Next steps
 
-To be continued!
+Let's talk about how to store hyperspecific rules in the [next chapter](Hyperspecific-rules).
