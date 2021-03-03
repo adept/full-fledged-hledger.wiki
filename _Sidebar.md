@@ -12,5 +12,5 @@
 9. [Remortgage](Remortgage)
 10. [Foreign currency](Foreign-currency)
 11. [Sorting unknowns](Sorting-unknowns)
-12. [Hyperspecific rules](Hyperspecific-rules)
+12. [File-specific CSV rules](File-specific-rules)
 13. [ChangeLog](Changelog)

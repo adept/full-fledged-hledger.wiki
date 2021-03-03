@@ -10,3 +10,4 @@ mdsh -i Mortgage.md --work_dir ../full-fledged-hledger/08-mortgage
 mdsh -i Remortgage.md --work_dir ../full-fledged-hledger/09-remortgage/
 mdsh -i Foreign-currency.md --work_dir ../full-fledged-hledger/10-foreign-currency/
 mdsh -i Sorting-unknowns.md --work_dir ../full-fledged-hledger/11-sorting-unknowns/
+mdsh -i File-specific-rules.md --work_dir ../full-fledged-hledger/12-file-specific-rules/

@@ -50,7 +50,7 @@ TESCO GROCERIES|expenses:groceries|
 `$ hledger -f all.journal print desc:COSTA`
 ```
 2017-05-03 (BP) COSTA COFFEE  ; Regular place was closed
-    assets:Lloyds:current          £-2.43 = £984.5
+    assets:Lloyds:current          £-2.43 = £984.50
     expenses:coffee
 
 ```
@@ -58,4 +58,4 @@ TESCO GROCERIES|expenses:groceries|
 
 ## Next steps
 
-Let's talk about how to store hyperspecific rules in the [next chapter](Hyperspecific-rules).
+Let's talk about how to maintain file-specific CSV import rules in the [next chapter](File-specific-rules).
