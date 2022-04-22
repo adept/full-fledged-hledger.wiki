@@ -199,9 +199,7 @@ You can see example report [here](../tree/master/07-investments-easy-approach/ex
 * TWR computations used here are described in a lot of detail on
   http://monevator.com/how-to-unitize-your-portfolio/ 
 
-* Good set of articles on IRR, TWR, value of money, disconting, EAR
-  etc on Investopedia:
-  https://www.investopedia.com/exam-guide/cfa-level-1/quantitative-methods/default.asp
+* Good set of articles explaining the concepts could be found on Investopedia: [IRR](https://www.investopedia.com/terms/i/irr.asp), [TWR](https://www.investopedia.com/terms/t/time-weightedror.asp), [value of money](https://www.investopedia.com/terms/n/npv.asp), [disconting](https://www.investopedia.com/terms/d/dcf.asp), etc (look at the "Related terms" at the bottom of these pages as well)
 
 ## Next step
 
