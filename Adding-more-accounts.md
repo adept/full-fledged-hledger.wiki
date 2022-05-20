@@ -115,9 +115,9 @@ For example:
 
 **Problem**: you used to direct PayPal transactions in your main bank account to `expenses:PayPal`, but now you want to start parsing PayPal statements. How should you parse "money in" lines from PayPal files?
 
-**Solution**: change rules for you bank account to send PayPal transactions to `assets:PayPay:top-up`. Create rules for PayPal files to set `account1` on money-in transactions to `assets:PayPal:top-up` as well.
+**Solution**: change rules for you bank account to send PayPal transactions to `assets:PayPal:top-up`. Create rules for PayPal files to set `account1` on money-in transactions to `assets:PayPal:top-up` as well.
 
-Same applies to Amazon purhases (once you start importing Amazon statements), cryptocurrency exchanges, various debit card providers (Revolut, Monzo, N26, Starling, ...) and pretty much any other acccount that you would fund from your primary account and which could provide its own reports/statements.
+Same applies to Amazon purchases (once you start importing Amazon statements), cryptocurrency exchanges, various debit card providers (Revolut, Monzo, N26, Starling, ...) and pretty much any other account that you would fund from your primary account and which could provide its own reports/statements.
 
 ## Next steps
 
