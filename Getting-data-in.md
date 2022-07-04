@@ -65,7 +65,7 @@ sed -e 's/  +/ /g; s/,99966633,/,assets:Lloyds:current,/' < "$1"
 Then you need to write conversion rules for hledger's CSV import
 command (place them in `./import/lloyds/lloyds.rules`) and a script
 that can use these rules to print out converted `journal` file. Place
-it in `./import/lloyds/in/csv2journal`. Usually, it is as simple as
+it in `./import/lloyds/csv2journal`. Usually, it is as simple as
 this:
 
 `$ cat import/lloyds/csv2journal`
