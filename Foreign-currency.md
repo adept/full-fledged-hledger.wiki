@@ -47,8 +47,8 @@ You might need to do a bit of preprocessing. I found that it is ofter easy to "s
 `$ cat import/lloyds/in/99966633_20171224_2043.csv`
 ```
 Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance,
-01/05/2016,BP,'12-34-56,99966633,AVIVA,100,,100
-09/04/2016,DEB,'12-34-56,99966633,TRANSFER TO 12345678,1000,,200.0
+01/05/2016,BP,'12-34-56,99966633,AVIVA,100,,100.00
+09/04/2016,DEB,'12-34-56,99966633,TRANSFER TO 12345678,1000,,200.00
 07/04/2016,BP,'12-34-56,99966633,OASIS COFFEE ,3.72,,1200.00
 05/04/2016,FOREIGN CCY $6.40,'12-34-56,99966633,WIKIMEDIA,5,,1203.72
 02/04/2016,FOREIGN CCY $7.68,'12-34-56,99966633,HLEDGER,6,,1208.72
@@ -69,8 +69,8 @@ After cleanup, csv file is more parseable:
 `$ cat import/lloyds/csv/99966633_20171224_2043.csv`
 ```
 Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance,
-01/05/2016,BP,'12-34-56,assets:Lloyds:current,AVIVA,100,,100
-09/04/2016,DEB,'12-34-56,assets:Lloyds:current,TRANSFER TO 12345678,1000,,200.0
+01/05/2016,BP,'12-34-56,assets:Lloyds:current,AVIVA,100,,100.00
+09/04/2016,DEB,'12-34-56,assets:Lloyds:current,TRANSFER TO 12345678,1000,,200.00
 07/04/2016,BP,'12-34-56,assets:Lloyds:current,OASIS COFFEE ,3.72,,1200.00
 05/04/2016,FOREIGN CCY,$6.40,assets:Lloyds:current,WIKIMEDIA,5,,1203.72
 02/04/2016,FOREIGN CCY,$7.68,assets:Lloyds:current,HLEDGER,6,,1208.72

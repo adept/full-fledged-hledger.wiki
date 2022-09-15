@@ -179,9 +179,12 @@ export
 ├── 2017-cash-flow.txt
 ├── 2017-income-expenses.txt
 ├── 2017-opening.journal
-└── export.hs
+├── export
+├── export.hi
+├── export.hs
+└── export.o
 
-0 directories, 23 files
+0 directories, 26 files
 ```
 
 Remember to put them all under version control!

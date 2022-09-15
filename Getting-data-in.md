@@ -112,7 +112,7 @@ this in the top-level yearly file, in this case, it is `2017.journal`:
 `$ hledger -f 2017.journal print 'desc:opening'`
 ```
 2017-01-01 opening balances
-    assets:Lloyds:current                   = £100
+    assets:Lloyds:current                   = £100.00
     equity:opening balances
 
 ```
@@ -137,7 +137,7 @@ into your journal for the current year, lets just `include` it, so now your
 
 ;; Opening balances
 2017/01/01 opening balances
-  assets:Lloyds:current    = £100
+  assets:Lloyds:current    = £100.00
   equity:opening balances
   
 include ./import/lloyds/journal/99966633_20171223_1844.journal
@@ -208,7 +208,10 @@ At this point, our little project looks like this:
 │   ├── 2017-balance-sheet.txt
 │   ├── 2017-cash-flow.txt
 │   ├── 2017-income-expenses.txt
-│   └── export.hs
+│   ├── export
+│   ├── export.hi
+│   ├── export.hs
+│   └── export.o
 ├── export.sh
 ├── import
 │   └── lloyds
@@ -223,7 +226,7 @@ At this point, our little project looks like this:
 │       └── lloyds.rules
 └── README.md
 
-6 directories, 15 files
+6 directories, 18 files
 ```
 
 ## Next steps
