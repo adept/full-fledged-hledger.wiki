@@ -1,6 +1,8 @@
 ## ChangeLog
 
-- 2020-06-09 Section on sortin `expenses:unknown`
+- 2022-09-16 Updated for hledger 1.27, section on CSV rules rewritten to use "if tables" syntax introduced in hledger 1.19
+
+- 2020-06-09 Section on sorting `expenses:unknown`
 
 - 2020-06-08 Updated for hledger 1.18, hledger commands + outputs added to
 	  lots of wiki pages
