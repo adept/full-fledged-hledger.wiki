@@ -16,7 +16,7 @@ PATTERN
 , which is rather wasteful and quite a lot to type. 
 
 My solution to this was to write rules in a simple pipe-separated
-file, and make use of the ["if table"][https://hledger.org/csv.html#if-table] syntax that I've added to hledger 1.19.
+file, and make use of the ["if table"](https://hledger.org/csv.html#if-table) syntax that I've added to hledger 1.19.
 
 The file would have the following format:
 ```
