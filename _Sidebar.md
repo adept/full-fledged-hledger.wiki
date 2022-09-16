@@ -13,4 +13,5 @@
 10. [Foreign currency](Foreign-currency)
 11. [Sorting unknowns](Sorting-unknowns)
 12. [File-specific CSV rules](File-specific-rules)
-13. [ChangeLog](Changelog)
+13. [Tax returns](Tax-returns)
+14. [ChangeLog](Changelog)

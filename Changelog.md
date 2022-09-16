@@ -1,5 +1,7 @@
 ## ChangeLog
 
+- 2022-06-17 Section on tax returns
+
 - 2022-09-16 Updated for hledger 1.27, section on CSV rules rewritten to use "if tables" syntax introduced in hledger 1.19
 
 - 2020-06-09 Section on sorting `expenses:unknown`
