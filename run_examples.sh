@@ -12,3 +12,4 @@ mdsh -i Foreign-currency.md --work_dir ../full-fledged-hledger/10-foreign-curren
 mdsh -i Sorting-unknowns.md --work_dir ../full-fledged-hledger/11-sorting-unknowns/
 mdsh -i File-specific-rules.md --work_dir ../full-fledged-hledger/12-file-specific-rules/
 mdsh -i Tax-returns.md --work_dir ../full-fledged-hledger/13-tax-returns/
+mdsh -i Speeding-up.md --work_dir ../full-fledged-hledger/14-speeding-up/
