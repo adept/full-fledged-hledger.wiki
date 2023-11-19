@@ -14,4 +14,5 @@
 11. [Sorting unknowns](Sorting-unknowns)
 12. [File-specific CSV rules](File-specific-rules)
 13. [Tax returns](Tax-returns)
-14. [ChangeLog](Changelog)
+14. [Speeding things up](Speeding-up)
+15. [ChangeLog](Changelog)
