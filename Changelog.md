@@ -1,4 +1,5 @@
 ## ChangeLog
+- 2023-11-19 Section on speedups. Updated to hledger 1.31
 
 - 2022-06-17 Section on tax returns
 
