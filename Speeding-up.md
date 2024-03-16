@@ -53,4 +53,4 @@ Best of all, the change in `export.hs` is quite small and does not require any m
 
 ## Next steps
 
-To be continued!
+[Tracking commodity lost manually](Manual-lot-tracking)

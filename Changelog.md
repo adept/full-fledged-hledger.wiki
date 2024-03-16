@@ -1,4 +1,6 @@
 ## ChangeLog
+- 2024-03-16 Section on manual lot tracking. Updated to hledger 1.32.3
+
 - 2023-11-19 Section on speedups. Updated to hledger 1.31
 
 - 2022-06-17 Section on tax returns

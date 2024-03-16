@@ -13,3 +13,4 @@ mdsh -i Sorting-unknowns.md --work_dir ../full-fledged-hledger/11-sorting-unknow
 mdsh -i File-specific-rules.md --work_dir ../full-fledged-hledger/12-file-specific-rules/
 mdsh -i Tax-returns.md --work_dir ../full-fledged-hledger/13-tax-returns/
 mdsh -i Speeding-up.md --work_dir ../full-fledged-hledger/14-speeding-up/
+mdsh -i Manual-lot-tracking.md --work_dir ../full-fledged-hledger/15-manual-lots/
