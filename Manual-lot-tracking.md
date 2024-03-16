@@ -3,23 +3,23 @@
 
 ## Manual lot tracking and reporting
 
-Sometime you can't treat a specific commodity as a single pool of fungible units. For example, if the disposal of the commodity is subject to the capital gains tax, you need to be able to figure out the original acquisition price for all the units of commodity that you are selling in order to compute the difference between the selling price and the bying price.
+Sometimes you can't treat a specific commodity as a single pool of fungible units. For example, if the disposal of the commodity is subject to the capital gains tax, you need to be able to figure out the original acquisition price for all the units of a commodity that you are selling to compute the difference between the selling price and the buying price.
 
-In plain text accounting parlance, this problem is usually called "lot tracking", and there are plenty of texts out there that describe various techniques for lot tracking, usually in the context of managing stock and shares portfolios. There is, for example, wonderful `hledger` companion program called [hledger-lots](https://edkedk99.github.io/hledger-lots/) that automates the process of keeping tack of the cost basis (aka original purchase price), generating sell transactions that keep track of gains or losses and many more.
+In plain text accounting parlance, this problem is usually called "lot tracking", and there are plenty of texts out there that describe various techniques for lot tracking, usually in the context of managing stock and shares portfolios. There is, for example, a wonderful `hledger` companion program called [hledger-lots](https://edkedk99.github.io/hledger-lots/) that automates the process of keeping track of the cost basis (aka original purchase price), generating sell transactions that keep track of gains or losses and many more.
 
-I dont want to cover the topics extensively covered elsewhere, and instead I want to focus on two subjects which are, in my opinion, covered very sparsely:
+I do not want to cover the topics extensively covered elsewhere, and instead, I want to focus on two subjects which are, in my opinion, covered very sparsely:
 
 - How do organize your reporting so that you can see your lot information at a glance?
 
-- How do you track lots manually when they are weird and dont fit into a "stock-like" model?
+- How do you track lots manually when they are weird and don't fit into a "stock-like" model?
 
-In order to draw a distinction, lets talk about "stock-like" commodities. For them, you usually want to track prices (cost basis and disposal price), and you usually have a fixed method of choosing the lots to dispose of when you are doing the sale. Usually, you either choose the least recently acquired or the most recently acquired lot -- strategies that are abbreviated as FIFO (first in - first out) or LIFO (last in - first out).
+To draw a distinction, let's talk about "stock-like" commodities. For them, you usually want to track prices (cost basis and disposal price), and you usually have a fixed method of choosing the lots to dispose of when you are doing the sale. Usually, you either choose the least recently acquired or the most recently acquired lot -- strategies that are abbreviated as FIFO (first in - first out) or LIFO (last in - first out).
 
 ### Weird commodity example
 
 So how would a "not-stock-like" commodity for which you still want to track lots look like?
 
-Lets take a look at the UK annual pension allowance. In the UK, you have an annual limit to contributions to your tax-incentivised private pension. If you stay under the limit and have unused allowance, you can use it up in any of the three subsequent tax years, and then it expires. If you go over the limit (plus any unused past allowance), you have to pay a tax charge. As you can see, it is necessary to keep track of your pension allowances for tax purposes.
+Let's take a look at the UK annual pension allowance. In the UK, you have an annual limit to contributions to your tax-incentivised private pension. If you stay under the limit and have an unused allowance, you can use it up in any of the three subsequent tax years, and then it expires. If you go over the limit (plus any unused past allowance), you have to pay a tax charge. As you can see, it is necessary to keep track of your pension allowances for tax purposes.
 
 So pension allowance:
 
@@ -27,13 +27,13 @@ So pension allowance:
 
 - There is no cost basis and no disposal price when you dispose of these lots
 
-- When consuming the allowance, you first use up current year's allowance (which sounds like LIFO), but then you move on to the oldest unusual allowance you still have (which now sounds like FIFO).
+- When consuming the allowance, you first use up the current year's allowance (which sounds like LIFO), but then you move on to the oldest unusual allowance you still have (which now sounds like FIFO).
 
 - After three years, unused lots evaporate
 
 #### Tracking
 
-How can we track this in `hledger`? Firstly, as pension allowance is not something that you can buy or sell or convert, we are going to put it into a separate account category - I chose to use `virtual` top-level account category for this. We will use [virtual postings](https://hledger.org/dev/hledger.html#virtual-postings) to introduce new pension allowance, and then we would distribute it between consumed and unconsumed parts, putting them into different subaccounts keyed by year:
+How can we track this in `hledger`? Firstly, as pension allowance is not something that you can buy, sell or convert, we are going to put it into a separate account category - I chose to use the `virtual` top-level account category for this. We will use [virtual postings](https://hledger.org/dev/hledger.html#virtual-postings) to introduce new pension allowance, and then we will distribute it between consumed and unconsumed parts, putting them into different subaccounts keyed by year:
 
 `$ hledger print -f all.journal virtual:pension 'date:2014-04-05'`
 ```
@@ -45,11 +45,11 @@ How can we track this in `hledger`? Firstly, as pension allowance is not somethi
 
 ```
 
-In this transaction, we introduced an allowance of £4000, and then immediately set the balance to zero to show that it all went elsewhere - £100 was consumed by thie year's pension contribution, and the rest went into `virtual:pension:allowance:unused:2013/2014 - 2016/2017`. The name for the unused allowance account allows one to see at glance when this allowance could be consumed, and when it would expire.
+In this transaction, we introduced an allowance of £4000, and then immediately set the balance to zero to show that it all went elsewhere - £100 was consumed by this year's pension contribution, and the rest went into `virtual:pension:allowance:unused:2013/2014 - 2016/2017`. The name for the unused allowance account allows one to see at a glance when this allowance could be consumed, and when it would expire.
 
 #### Reporting
 
-So what can we do now reporting-wise? Firstly, we can produce the balance report of `virtual:pension:inputs` alongside with your actual pension account (in my examples, it is `assets:pension:avivia`) to see whether they line up:
+So what can we do now reporting-wise? Firstly, we can produce the balance report of `virtual:pension:inputs` alongside your actual pension account (in my examples, it is `assets:pension:avivia`) to see whether they line up:
 
 `$ hledger -f all.journal balance "assets:pension:aviva" "virtual:pension:input" -b "2013-04-06" -p "every year" --transpose --depth 3`
 ```
@@ -64,10 +64,10 @@ Balance changes in 2013-04-06..2018-04-05:
  2017-04-06..2018-04-05 ||              £102.76                       0 | £102.76 
 ```
 
-In the toy examples in this repository there is no easy way to split pension contributions from pension value appreciation, but you can see that despite that we could see that our
+In the toy examples in this repository, there is no easy way to split pension contributions from pension value appreciation, but you can see that despite that we could see that our
 recorded values are in line.
 
-We can also use `--historical` switch for the `balance` command to see how the allowances changed over time, and how much of it was used, and still remains unused:
+We can also use the `--historical` switch for the `balance` command to see how the allowances changed over time, and how much of it was used, and remains unused:
 
 `$ hledger  -f all.journal balance virtual:pension -b '2013-04-06' -p 'every year' --no-elide --tree --cumulative --historical`
 ```
@@ -92,9 +92,9 @@ Ending balances (historical) in 2013-04-06..2018-04-05:
 
 The balance of `virtual:pension:inputs` shows how much was contributed over time (as a running total).
 
-The balance of `virtual:pension:allowance:unused` shows the amount of unused allowance, and one can take a look at subaccounts to see which allowance should be consumed first, and how much of it is left, or have expired. For instance, we can see that £3850 of `2013/2014 - 2016/2017` allowance was unused when it expired in 2017.
+The balance of `virtual:pension:allowance:unused` shows the amount of unused allowance, and one can take a look at subaccounts to see which allowance should be consumed first, and how much of it is left, or has expired. For instance, we can see that £3850 of `2013/2014 - 2016/2017` allowance was unused when it expired in 2017.
 
-If we want to see just the running total of unused allowance, and how it changed over time, we can use `register` command with `--depth`, that would cause subaccounts to be aggregated to the parent:
+If we want to see just the running total of unused allowance, and how it changed over time, we can use the `register` command with `--depth`, which would cause subaccounts to be aggregated to the parent:
 
 `$ hledger  -f all.journal register virtual:pension:allowance:unused -b '2013-04-06' --depth 4`
 ```
@@ -107,7 +107,7 @@ If we want to see just the running total of unused allowance, and how it changed
                                                                                virtual:pension:allowance:unused                                                0      £3840.00
 ```
 
-These commands could be put in a script that is ran every time `export.sh` is ran, and code in [15-manual-lots](../tree/master/15-manual-lots) does exactly that.
+These commands could be put in a script that is run every time `export.sh` is run, and code in [15-manual-lots](../tree/master/15-manual-lots) does exactly that.
 
 ### Traditional commodity example.
 
@@ -152,7 +152,7 @@ Ending balances (cumulative) in 2014-01-01..2017-12-31:
                                     ||    5 UNITS    15 UNITS    35 UNITS    60 UNITS 
 ```
 
-And we can use `balance --valuechange` to track valuation of all vested options over time:
+We can use `balance --valuechange` to track the valuation of all vested options over time:
 
 `$ hledger balance 'stock options:vested' -f all.journal -Y -b2014 --cumulative --transpose --value=end,USD --valuechange --no-total`
 ```
