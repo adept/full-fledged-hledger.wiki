@@ -30,10 +30,10 @@ Let's say that in our example house will cost £1000, downpayment is £150 and f
 `$ hledger -f all.journal print liabilities:mortgage 'desc:Taking'`
 ```
 2014-01-02 Taking out mortgage to buy a house for £1000 (£150 downpayment, £5 opening fee, included in mortgage, 2% rate)
-    assets:cash                  £-150.00
-    expenses:mortage fees           £5.00
+    assets:cash                     £-150
+    expenses:mortage fees              £5
     liabilities:mortgage
-    assets:house                 £1000.00
+    assets:house                    £1000
 
 ```
 
@@ -44,19 +44,19 @@ Let's say that mortgage payments come out of your primary bank account and you r
 `$ hledger -f all.journal print 'liabilities:mortgage' 'payee:HSBC'`
 ```
 2014-03-31 (BGC) HSBC
-    assets:Lloyds:current        £-100.00 = £773.72
+    assets:Lloyds:current           £-100 = £773.72
     liabilities:mortgage
 
 2015-03-31 (BGC) HSBC
-    assets:Lloyds:current        £-100.00 = £1253.72
+    assets:Lloyds:current           £-100 = £1253.72
     liabilities:mortgage
 
 2016-03-31 (BGC) HSBC
-    assets:Lloyds:current        £-100.00 = £1203.72
+    assets:Lloyds:current           £-100 = £1203.72
     liabilities:mortgage
 
 2017-03-31 (BGC) HSBC
-    assets:Lloyds:current        £-100.00 = £1093.72
+    assets:Lloyds:current           £-100 = £1093.72
     liabilities:mortgage
 
 ```

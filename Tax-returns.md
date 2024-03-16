@@ -42,7 +42,7 @@ How can we record this information, though? It is not a financial transaction th
 `$ hledger -f 2017.journal print p60`
 ```
 2017-04-05 2016/2017 Tax return, P60
-    (p60:gross pay)                £26789.00
+    (p60:gross pay)                   £26789
     (p60:tax paid)                 £-2681.27
     (p60:national insurance)       £-1184.02
 

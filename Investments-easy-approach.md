@@ -40,19 +40,19 @@ Let's add a pension account to our setup, with periodic contributions going out 
 `$ hledger -f all.journal print assets:pension 'not:acct:(virtual|equity)'`
 ```
 2014-05-01 (BP) AVIVA
-    assets:Lloyds:current        £-100.00 = £600.00
+    assets:Lloyds:current           £-100 = £600.00
     assets:pension:aviva
 
 2015-05-01 (BP) AVIVA
-    assets:Lloyds:current        £-100.00 = £650.00
+    assets:Lloyds:current           £-100 = £650.00
     assets:pension:aviva
 
 2016-05-01 (BP) AVIVA
-    assets:Lloyds:current        £-100.00 = £100.00
+    assets:Lloyds:current           £-100 = £100.00
     assets:pension:aviva
 
 2017-05-01 (BP) AVIVA
-    assets:Lloyds:current        £-100.00 = £986.93
+    assets:Lloyds:current           £-100 = £986.93
     assets:pension:aviva
 
 ```

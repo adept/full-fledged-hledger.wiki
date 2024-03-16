@@ -90,11 +90,11 @@ With this rule, converted transactions will have proper prices:
 `$ hledger -f all.journal print code:FOREIGN`
 ```
 2016-04-02 (FOREIGN CCY) HLEDGER
-    assets:Lloyds:current          £-6.00 = £1208.72
+    assets:Lloyds:current             £-6 = £1208.72
     expenses:donations        $7.68 @@ £6
 
 2016-04-05 (FOREIGN CCY) WIKIMEDIA
-    assets:Lloyds:current          £-5.00 = £1203.72
+    assets:Lloyds:current             £-5 = £1203.72
     expenses:donations        $6.40 @@ £5
 
 ```
