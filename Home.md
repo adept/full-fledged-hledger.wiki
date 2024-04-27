@@ -78,5 +78,5 @@ other plain-text accounting tool, you might want to quickly check out
 how things are laid out and then head directly to the most featureful
 (most-highly-numbered) directory and take a look around to see how
 everything is done. Run `./export.sh` to generate all reports and see
-what is being processed and how. If things dont make sense, start at
+what is being processed and how. If things don't make sense, start at
 the beginning, and proceed in the order displayed on the sidebar.
