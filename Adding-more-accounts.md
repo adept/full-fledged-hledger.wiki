@@ -95,7 +95,7 @@ From the `transfers` perspective, money will move in and out, and the account wi
 
 ```
 
-This requires small changes changes to the rules file and conversion scripts
+This requires small changes to the rules file and conversion scripts
 that could be seen in the directory
 [04-adding-more-accounts](../tree/master/04-adding-more-accounts)
 or in the [diffs/03-to-04.diff](../tree/master/diffs/03-to-04.diff).
