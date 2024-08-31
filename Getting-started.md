@@ -14,7 +14,7 @@ Let's get started with an empty journal.
 
 Look into [01-getting-started](../tree/master/01-getting-started), where you will find a completely empty journal for the current year (at the time of writing - 2017) and a couple of export scripts.
 Check that the current year is properly reflected at the top of
-`./export/export.sh`:
+`./export/export.hs`:
 
 ```
 --
