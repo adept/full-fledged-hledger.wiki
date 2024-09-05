@@ -73,7 +73,7 @@ extraDeps file
   | otherwise = []
 ```
 
-See the changes in [06-maintaining-lots-of-csv-rules](../tree/master/06-maintaining-lots-of-csv-rules) or [diffs/05-to-06](../tree/master/diffs/04-to-05.diff).
+See the changes in [06-maintaining-lots-of-csv-rules](../tree/master/06-maintaining-lots-of-csv-rules) or [diffs/05-to-06](../tree/master/diffs/05-to-06.diff).
 
 ## Next steps
 
