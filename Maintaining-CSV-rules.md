@@ -65,7 +65,15 @@ account2  expenses:unknown
 include rules.psv
 ```
 
-See the changes in [06-maintaining-lots-of-csv-rules](../tree/master/06-maintaining-lots-of-csv-rules).
+Lastly, add `"rules.psv"` to the `extraDeps` of `llodys` in `export.hs`.
+
+```
+extraDeps file
+  | "//lloyds//*.journal" ?== file   = ["lloyds.rules", "rules.psv"]
+  | otherwise = []
+```
+
+See the changes in [06-maintaining-lots-of-csv-rules](../tree/master/06-maintaining-lots-of-csv-rules) or [diffs/05-to-06](../tree/master/diffs/04-to-05.diff).
 
 ## Next steps
 
