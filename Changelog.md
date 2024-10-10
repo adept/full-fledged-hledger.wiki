@@ -1,4 +1,6 @@
 ## ChangeLog
+- 2024-10-11 Section on automated price fetching. Updated to hledger 1.40, ghc 9.6.6, added `pricehist` to the docker image
+
 - 2024-03-16 Section on manual lot tracking. Updated to hledger 1.32.3
 
 - 2023-11-19 Section on speedups. Updated to hledger 1.31
