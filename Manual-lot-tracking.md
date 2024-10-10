@@ -154,7 +154,7 @@ Ending balances (cumulative) in 2014-01-01..2017-12-31:
 
 We can use `balance --valuechange` to track the valuation of all vested options over time:
 
-`$ hledger balance 'stock options:vested' -f all.journal -Y -b2014 --cumulative --transpose --value=end,USD --valuechange --no-total`
+`$ hledger balance 'stock options:vested' -f all.journal -Y -b2014 --cumulative --transpose --value=end,$ --valuechange --no-total`
 ```
 Cumulative period-end value changes in 2014-01-01..2017-12-31:
 
@@ -162,8 +162,8 @@ Cumulative period-end value changes in 2014-01-01..2017-12-31:
 ============++==============================
  2014-12-31 ||                            0 
  2015-12-31 ||                            0 
- 2016-12-31 ||                  4255.60 USD 
- 2017-12-31 ||                 13529.55 USD 
+ 2016-12-31 ||                     $4255.60 
+ 2017-12-31 ||                    $13529.55 
 ```
 
 You can find the resulting setup in [15-manual-lots](../tree/master/15-manual-lots) or [diffs/14-to-15.diff](../tree/master/diffs/14-to-15.diff).
