@@ -67,7 +67,7 @@ We can use `hledger-interest` for this (warning: `--source` and `--target` seman
 
 `$ hledger-interest -f 2014.journal --source='expenses:mortgage interest' --target=liabilities:mortgage --annual=0.02 --act liabilities:mortgage -q`
 ```
-2014-03-31 2% interest for £-855.00 over 88 days
+2014-03-31 2% interest for £-855 over 88 days
     liabilities:mortgage                £-4.12
     expenses:mortgage interest           £4.12
 
