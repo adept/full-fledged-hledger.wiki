@@ -170,4 +170,4 @@ You can find the resulting setup in [15-manual-lots](../tree/master/15-manual-lo
 
 ## Next steps
 
-To be continued!
+[Fetching prices](Fetching-prices)
