@@ -20,15 +20,15 @@ I went through several different approaches over the course of 10 years, and thi
 Scripts and files here assume Linux-like environment with Haskell (in
 particular, you will need `runhaskell` and `stack`) and
 textutils/shellutils available. I have not tested them on Mac OS or
-Windows. I expect Mac OS to mostly work and Windows users can
-use Docker (see below).
+Windows. I expect Mac OS to mostly work and Windows users can use
+Docker (see below).
 
 Automation is done using [shake](https://shakebuild.com/) build system, which would be automatically installed
 first time you run report generation script. 
 
 ## Docker
 
-Windows users or those unwilling to set up `stack` can follow the tutorial with the help of docker image.
+Windows users or Linux/MacOS users unwilling to set up `stack` can follow the tutorial with the help of docker image.
 
 After cloning the repo, run `./docker.sh`, which will mount current directory inside docker image that contains all the necessary software and start up shell there.
 
@@ -38,13 +38,14 @@ I wanted a setup that would satisfy three major requirements:
 
 - Tracking expenses should take as little time, effort and manual work as possible.
 
-- It should be easy to work towards eventual consistency. Large and
-  daunting tasks (like "I will process 10 years of paper mortgage
-  statements" or "I want to import 5 years of paypal payments") should
-  not require one big push and perfect planning to finish them.
-  Instead I should be able to do them bit by little bit, leaving
-  things half-done, and picking them up later with little (mental)
-  effort. Eventually my records would be perfect and consistent.
+- It should be easy to work in small incremens and move towards
+  eventual consistency. Large and daunting tasks (like "I will process
+  10 years of paper mortgage statements" or "I want to import 5 years
+  of paypal payments") should not require one big push and perfect
+  planning to finish them. Instead I should be able to do them bit by
+  little bit, leaving things half-done, and picking them up later with
+  little (mental) effort. Eventually my records would be perfect and
+  consistent.
 
 - Ability to refactor is a must. This is the natural extension of the
   previous point. I want to be able to go back and change the way I am
@@ -53,10 +54,10 @@ I wanted a setup that would satisfy three major requirements:
 
 I believe that have a setup that allows you to do all that, and more.
 
-# Structure
+# Structure of this repository
 
 It is relatively easy to describe *what* I am doing, but it is harder
-to describe *why*. The easiest way to answer all the *why* questions
+to describe *why*. The easiest way to answer all the "*why*" questions
 is to illustrate how one can grow a setup from scratch, gradually
 introducing problems and solutions.
 
@@ -72,8 +73,12 @@ directory.
 
 # Suggested reading order
 
-If you are fairly experienced with ledger, hledger, beancount or any
-other plain-text accounting tool, you might want to quickly check out
+If you are new to plain text accounting, start with [key principles
+and practices](Key-principles-and-practices) and then read all the
+wiki sections in numerical order.
+
+However, if you are fairly experienced with `ledger`, `hledger`, `beancount` or any
+other plain-text accounting tool, you might want to go skim
 [key principles and practices](Key-principles-and-practices) to see
 how things are laid out and then head directly to the most featureful
 (most-highly-numbered) directory and take a look around to see how
