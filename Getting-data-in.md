@@ -2,11 +2,11 @@
 
 ## Where to begin?
 
-The easiest place to start is with your main account. Normally it would be the account that you use to fund most of your day-to-day expenses. It is probably a checking/debit/credit card account at the bank of your choice. If you have several of them -- just pick one for now, we will deal with the rest shortly.
+The easiest place to start is with your main account. Normally it would be the account that you use to fund most of your day-to-day expenses. It is probably a "checking" (or "current", or "debit") card account at the bank of your choice. If you have several of them -- just pick one for now, we will deal with the rest shortly.
 
 You would want to get CSV statements for your account covering a
 reasonable period of time. You can start small: get a statement for
-the last month or a calendar/fiscal year-to-date. You can always
+the last month or a quarter, or a calendar/fiscal year-to-date. You can always
 import older statements later (this would be covered in later
 chapters). For now, let's save that single statement in
 `./import/<institution name>/in`. For example, my current account was
@@ -36,7 +36,7 @@ per year or per quarter or per month.
 However, financial institutions could be rather arbitrary in what they
 provide. You might be getting monthly statements, but generated on
 15th of the month (so the inconveniently cross year boundary). Or
-maybe the maximum amount of rows in the statement will be limited (I saw
+maybe the maximum amount of rows in the statement will be limited by 100 or 1000 (I saw
 this in real life).
 
 Or you might want to just download transactions from the last date you
@@ -49,7 +49,7 @@ combine them or split them. Multiple files do not mean additional processing ove
 ## Conversion scripts
 
 Quite often these CSV files would not be directly suitable for
-hledger's CSV import facility. You might want or need to do some data
+`hledger`'s CSV import facility. You might want or need to do some data
 scrubbing. Let's say that in our example I want to remove extra
 spaces from the description field and replace numeric account names
 with human-readable ones -- even though it is not necessary to import
@@ -74,16 +74,18 @@ this:
 hledger print --rules-file lloyds.rules -f "$1"
 ```
 
-
 ## Automating the conversion
 
 Build rules (from `./export/export.hs`) will automatically invoke
-conversion scripts if you call them `in2csv` and `csv2journal` and
-indicate that you want conversion for this particular directory --
-this is better than automatically try to discover and convert all the
-`in/*.csv` files in the `import` directory.
+conversion scripts if you call them `in2csv` and `csv2journal`.
 
-Let's enroll our `lloyds` directory into automatic conversion by
+The build rules that I wrote are **demand-driven** instead of **supply-driven**. What I mean by that is that they would not try to discover and convert all the `in/*.csv` files ("supply-driven").
+
+Instead, when you `include` a file from `import/lloyds/journal/` directory (like `import/lloyds/journal/<whatever>.journal`),
+the build rules would try and produce `import/lloyds/csv/<whatever>.csv`, which will in turn demand the existence of `import/lloyds/in/<whatever>.csv`,
+and would apply `in2csv` and `csv2journal` scrips as necessary.
+
+Let's enroll our `lloyds` directory into this automatic conversion mechanism by
 editing `export/export.hs`:
 ```
    -- Enumerate directories with auto-generated cleaned csv files
@@ -95,7 +97,7 @@ editing `export/export.hs`:
 ```
 
 `Shake` operate with absolute pathnames, so the path to `import` in the
-example above starts with `//` to indicate that `import` could be anywhere
+example above starts with `//` to indicate that the rule will fire whenever you include a file with `import/lloyds/journal` in its path, but it could be anywhere
 on your disk.
 
 Your conversion scripts will run from the directory where they
@@ -105,9 +107,9 @@ their relative names.
 ## Initial Balances
 
 Most probably your account was not opened in 2017. If your account
-already had some balance on 1st Jan 2017, you will need to record this
+already had some balance on 1st Jan 2017 (the date of the start of the downloaded statement), you will need to record this
 in your journal. As with all other manual transactions, you will put
-this in the top-level yearly file, in this case, it is `2017.journal`: 
+this one in the suitable top-level yearly file. In this case, it is `2017.journal`: 
 
 `$ hledger -f 2017.journal print 'desc:opening'`
 ```
@@ -118,7 +120,7 @@ this in the top-level yearly file, in this case, it is `2017.journal`:
 ```
 
 Make sure you use `equity:opening balances` as this is an account that
-`hledger equity` uses to generate end-of-year equity carry-over
+`hledger close` uses to generate end-of-year equity carry-over
 transactions (we will cover them later). 
 
 
@@ -143,10 +145,8 @@ into your journal for the current year, lets just `include` it, so now your
 include ./import/lloyds/journal/99966633_20171223_1844.journal
 ```
 
-Note that **build rules would not automatically convert all `.csv` files in `import` to `.journal`**. 
-
-You have to write an `include` line for the newly-downloaded statement in your yearly journal, 
-which will add it to the list of files that would be built/updated from now on.
+As explained earlier, now that we "demand" for this journal file to exist, it will cause build rules to produce it from the corresponding source files.
+Crucially, **build rules would not automatically convert all `.csv` files in `import` to `.journal`**. 
 
 Now you can run `./export.sh`. This will automatically run `in2csv`
 and `csv2journal` scripts with the right set of arguments and
@@ -155,7 +155,7 @@ control you should be able to diff them against the previous version
 and see exactly what has changed where at a glance.
 
 You will notice that import rules put all expenses in the single
-`expenses:unknown` account. That's fine, let's assume that you do not have
+`expenses:unknown` account (which means that they are not categorized in any way). That's fine, let's assume that you do not have
 time to sort them out just now, we will do this later.
 
 ## Recap
