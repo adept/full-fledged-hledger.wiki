@@ -31,7 +31,8 @@ uses `shake` - build system written in Haskell - to automate all conversion and 
 Entire contents of `export/export.hs` is build rules with small amount of customizeable information at the top -- like
 current year and list of reports you want to generate.
 
-`Shake` was chosen mainly for its ability to handle complex dependencies easily.
+`Shake` was chosen mainly for its ability to handle complex dependencies easily. It allows you to write code that discovers file dependencies dynamically, while Shake runs -- something
+that `make`, for example, would require a separate `make depend` step for, and extra files to keep track of dependencies.
 
 ## Lets run it!
 
@@ -49,7 +50,7 @@ export
                                  are generated
 ```
 
-General idea is to keep these files under version control so that
+As explained [earlier](Key-principles-and-practices), general idea is to keep these files under version control so that
 whenever you want to change anything in your setup it would be easy to
 see what exactly was affected by asking version control system for
 diffs versus the previously saved version of these reports.
@@ -61,4 +62,4 @@ choice.
 
 ## Next steps
 
-Now it is time to [get some data in](Getting-data-in). 
+Our clean-slate setup is ready, and now it is time to [get some data in](Getting-data-in). 
