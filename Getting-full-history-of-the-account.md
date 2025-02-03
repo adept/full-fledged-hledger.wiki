@@ -1,7 +1,7 @@
 > Associated directory: [03-getting-full-history](../tree/master/03-getting-full-history)
 
 Now that a single statement is successfully imported, grab all of them
--- as many, as you can get your hands on. Your bank might allow you to
+-- as many as you can get your hands on. Your bank might allow you to
 download all transactions in a single file, but more often you will
 need to download multiple files, working with whatever arbitrary
 restrictions your bank has in place.
@@ -10,38 +10,38 @@ Let's assume that you can get 4 years worth of statements, one per
 year, for a period from 2014 to 2017, even though the account was
 opened earlier than that.
 
-Save them all in the same `import/lloyds/in` directory
-as your already-converted statement. Even though `import/lloyds/csv`
-and `import/lloyds/journal` is not fully populated yet, eventually we
-will expect them to look like this:
+Save them all in the `import/<institution>/in` directory that you already have (we will use `import/lloyds/in`).
+
+Even though `import/lloyds/csv` and `import/lloyds/journal` is not
+fully populated yet, eventually we will expect them to look like this:
 
 ```
 import
 └── lloyds
     ├── in                                 - these are the original yearly statements:
-    │                                        one that we had before and three new ones
+    │   │                                    one that we had before and three new ones
     │   ├── 99966633_20171223_1844.csv
     │   ├── 99966633_20171224_2041.csv
     │   ├── 99966633_20171224_2042.csv
     │   └── 99966633_20171224_2043.csv
-    ├── csv                                - cleaned up files that we expect to be produced
+    ├── csv                                - cleaned up files that we expect to be produced by "in2csv"
     │   ├── 99966633_20171223_1844.csv
     │   ├── 99966633_20171224_2041.csv
     │   ├── 99966633_20171224_2042.csv
     │   └── 99966633_20171224_2043.csv
-    └── journal                            - generated journals that we will use
+    └── journal                            - generated journals that we will use (produced by "csv2journal")
         ├── 99966633_20171223_1844.journal
         ├── 99966633_20171224_2041.journal
         ├── 99966633_20171224_2042.journal
         └── 99966633_20171224_2043.journal
 ```
 
-I deliberately chose file names that do not reflect which year's data
-they contain - in my experience, financial institutions are often
-unhelpful this way.
+I deliberately chose file names that do not reflect the year that they
+contain - in my experience, financial institutions are often unhelpful
+this way.
 
-Now we just need to `include` these journals into our yearly files
-and run `./export.sh` ... however, we do not have journal files for years
+Now we just need to `include` the names of those journal files into our yearly files
+and run `./export.sh` ... however, we do not have the yearly journal files for years
 2014, 2015 and 2016 yet.
 
 
@@ -74,10 +74,10 @@ opening balances record needs to be added to `2014.journal` instead.
 But what about opening balances for the year 2015, 2016 and 2017?
 
 As a rule, people usually don't want to retain the detailed record of
-expenses once the year is over and start expense tracking for the
+expenses once the year is over and want to instead start expense tracking for the
 current year from scratch. On the other hand, assets and liabilities cannot be left behind and
-should be carried over into the next year. And this is what opening
-balances transaction tries to achieve - it brings into existence your
+should be carried over into the next year. We need some sort of "opening
+balances" transaction that will bring into existence your
 assets and liabilities at the beginning of the year.
 
 You could, of course, compute and maintain opening balances
@@ -104,7 +104,7 @@ include ./import/lloyds/journal/99966633_20171224_2042.journal
 
 Do the same for `2016.journal` and `2017.journal`.
 
-Wonderful, now you get correct opening balances each year, for free.
+Wonderful, now you get correct opening balances each year.
 
 However, if you try to run hledger across two or more years at once
 (by using `hledger -f all.journal`) you will quickly realize that your
@@ -130,12 +130,13 @@ include ./export/2016-closing.journal
 include 2017.journal
 ```
 
+Arranging your includes in this way -- where closing transaction are included in `all.journal` and opening transactions are included in `YYYY.journal` -- is explained at the end of this section.
+
 ## CSV import rules might need to change
 
-New statement files might require new conversion rules. In this
-example, there would be a couple of transactions that send money to
-the savings account, which we will cover later. For now, let's add a
-rule to `lloyds.rules` to make sure it converts properly:
+New statement files might require new conversion rules. In the example statements that you will find in this repo, there would be a couple of transactions that send money to
+the savings account, which we will cover in detail later. For now, let's add a
+rule to `lloyds.rules` to make sure it those transfers properly go into savings account:
 ```
 if
 TRANSFER TO 12345678
@@ -187,7 +188,7 @@ export
 0 directories, 26 files
 ```
 
-Remember to put them all under version control!
+Remember to put all new reports under version control!
 
 Check out supplied directory
 [03-getting-full-history](../tree/master/03-getting-full-history)
@@ -198,7 +199,7 @@ the diff of changes done since the previous chapter.
 ## Pace yourself
 
 To state the obvious, you do not need to try and import all the
-previous years in one go. Do as many (or as few) as you want, just
+previous years in one go. Do as many (or as few) statements as you want, just
 make sure that journal for the earliest year (in our case -
 `2014.journal`) has a manual transaction for opening balance to ensure that all the numbers line up.
 
@@ -251,7 +252,7 @@ Now, regardless of how you access your data - either all at once via
 `hledger -f all.journal` or via `hledger -f <year>.journal`, your
 balances should look right.
 
-## Why bother with closing and (re)opening and balances?
+## Why bother with closing and (re)opening and yearly files?
 
 This whole setup with `opening` and `closing` files sounds awfully
 complicated -- why does it seem like a good idea? After all, you can
@@ -275,10 +276,11 @@ enjoy the speed and convenience it gets you.
 
 But even more importantly, yearly files allow for efficient scripting.
 Build rules in `export.hs` will always rebuild the smallest set of
-files and reports necessary. With single journal any change in any of
-the included files will force you to re-generate all reports for all
-years, and as you accumulate data, this starts taking quite a lot of
-time.
+files and reports necessary because they could limit the work to just
+a small handful of affected years (most often - just one). With a single
+journal any change in any of the included files will force you to
+re-generate all reports for all years, and as you accumulate data,
+this starts taking quite a lot of time.
 
 To summarize, I think that yearly files give you the best mix of speed
 and convenience based on my experience so far. Maybe one of the
