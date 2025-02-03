@@ -168,6 +168,17 @@ Make sure you use `equity:opening balances` as this is an account that
 `hledger close` uses to generate end-of-year equity carry-over
 transactions (we will cover them later). 
 
+## Consistent formatting
+
+Normally `hledger` tries to deduce the format for your amounts (`£1234.56` or `£1,234.56` or `£1234,56` or even `£1_234.56`) from the amounts encountered in your journals.
+However, it is a good practice to specify the format that you want via `commodity` directive.
+
+Those directives could go into a single file (`commodities.journal`), which will be included into all your yearly files:
+
+`$ cat commodities.journal`
+```
+commodity £1000.00
+```
 
 ## Tying it all in
 
