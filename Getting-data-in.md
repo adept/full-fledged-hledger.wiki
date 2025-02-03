@@ -1,8 +1,38 @@
 > Associated directory: [02-getting-data-in](../tree/master/02-getting-data-in)
 
-## Where to begin?
+## A glimpse of the future: what are we trying to achieve?
 
-The easiest place to start is with your main account. Normally it would be the account that you use to fund most of your day-to-day expenses. It is probably a "checking" (or "current", or "debit") card account at the bank of your choice. If you have several of them -- just pick one for now, we will deal with the rest shortly.
+We want to start small and gradually collect more and more financial information. But what does "start small" actually mean, and how we can then move forward and add more data over time?
+
+Let's try and illustrate this with a small example.
+
+What is the absolute minimum of financial tracking you can do? It would probably be taking note of your account balance now and then.
+
+You start with your main account. Normally it would be the account that you use to fund most of your day-to-day expenses. It is probably a "checking" (or "current", or "debit") card account at the bank of your choice. If you have several of them -- just pick one for now, we will deal with the rest shortly.
+
+To begin, you look at the current balance ($1230) in that account and record in in your journal:
+
+```
+YYYY-01-01  Start balance for assets:current
+   equity:opening balances     -$1230
+   assets:current              $1230
+```
+
+In a month, you've earned some money (let's say $1000), and you spent some of it. You check the balance again, and it is a $1100 now. As we are doing an absolute minimum, we woud record this as an unclassified expenditure:
+```
+YYYY-02-01  Start balance for assets:current
+   income:job                  -$1000
+   assets:current              = $1100
+   expenses:unknown
+```
+
+`Hledger` could now do some (trivial) math for you to figure out how much you spent this month. After a couple of months, you would know how much you are spending, but you would not know what you are spending it on.
+
+Next step would be to slice that monolithic slab of expenses into smaller expense categories. This could be done based on the transaction statement that you can get from your bank, but going over the statements and converting each line into a journal entry would be extemely tedious and error prone.
+
+Fortunately, `hledger` allows you to automate this.
+
+## Getting the source data
 
 You would want to get CSV statements for your account covering a
 reasonable period of time. You can start small: get a statement for
@@ -26,7 +56,7 @@ Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Descripti
 30/03/2017,BGC,'12-34-56,99966633,EMPLOYER INC,,1093.72,1193.72
 ```
 
-## Downloading files and statement periods
+## Frequency of downloads and statement periods largely does not matter
 
 If you are lucky, your bank would allow you to export an arbitrary range
 of transactions, and you would be able to pick the convention that
@@ -50,7 +80,7 @@ combine them or split them. Multiple files do not mean additional processing ove
 
 Quite often these CSV files would not be directly suitable for
 `hledger`'s CSV import facility. You might want or need to do some data
-scrubbing. Let's say that in our example I want to remove extra
+cleaning or transformation. Let's say that in our example I want to remove extra
 spaces from the description field and replace numeric account names
 with human-readable ones -- even though it is not necessary to import
 my sample file, I want to demonstrate how clean-up script could be
@@ -74,19 +104,32 @@ this:
 hledger print --rules-file lloyds.rules -f "$1"
 ```
 
+We would want to use those scripts to convert files in `./in` into files in `./csv`, and then convert those into journal files:
+```
+import
+└── lloyds
+    ├── in
+    │   └── 99966633_20171223_1844.csv    ----.
+    ├── csv                                   in2csv
+    │   └── 99966633_20171223_1844.csv    <---'       ----.
+    └── journal                                         csv2journal
+        └── 99966633_20171223_1844.journal <--------------'
+```
+
+
 ## Automating the conversion
 
 Build rules (from `./export/export.hs`) will automatically invoke
-conversion scripts if you call them `in2csv` and `csv2journal`.
+conversion scripts named `in2csv` and `csv2journal`.
 
-The build rules that I wrote are **demand-driven** instead of **supply-driven**. What I mean by that is that they would not try to discover and convert all the `in/*.csv` files ("supply-driven").
+The build rules are **demand-driven** instead of **supply-driven**. What I mean by that is that they would not try to discover and convert all the `in/*.csv` files (as "supply-driven" build system system could do).
 
 Instead, when you `include` a file from `import/lloyds/journal/` directory (like `import/lloyds/journal/<whatever>.journal`),
 the build rules would try and produce `import/lloyds/csv/<whatever>.csv`, which will in turn demand the existence of `import/lloyds/in/<whatever>.csv`,
-and would apply `in2csv` and `csv2journal` scrips as necessary.
+and would call `in2csv` and `csv2journal` scrips as necessary.
 
-Let's enroll our `lloyds` directory into this automatic conversion mechanism by
-editing `export/export.hs`:
+Let's "enroll" our `lloyds` directory into this automatic conversion mechanism by
+editing `export/export.hs` and populating the lists under these two comment lines:
 ```
    -- Enumerate directories with auto-generated cleaned csv files
    [ "//import/lloyds/csv/*.csv" ] |%> in2csv
@@ -96,9 +139,11 @@ editing `export/export.hs`:
 
 ```
 
-`Shake` operate with absolute pathnames, so the path to `import` in the
-example above starts with `//` to indicate that the rule will fire whenever you include a file with `import/lloyds/journal` in its path, but it could be anywhere
-on your disk.
+`Shake` operate with absolute pathnames, so the path to `import` in
+the example above starts with `//` to indicate that the rule
+`csv2journal` will fire whenever you include a `.journal` file with
+`import/lloyds/journal` in its path name, but it could be anywhere on
+your disk.
 
 Your conversion scripts will run from the directory where they
 reside, so you could refer to other files (like `lloyds.rules`) by
