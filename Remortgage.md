@@ -20,7 +20,7 @@ Let's say that in our example a new rate of 1.8% comes into effect in 2016. We c
 
 `$ hledger-interest -f all.journal --source='expenses:mortgage interest' --target=liabilities:mortgage --annual=0.02 --act liabilities:mortgage --annual-schedule='[(2000-01-01,0.02),(2015-05-01,0.018)]' -q | hledger -f - print 'amt:>0'`
 ```
-2014-03-31 2% interest for £-855 over 88 days
+2014-03-31 2% interest for £-855.00 over 88 days
     liabilities:mortgage                £-4.12
     expenses:mortgage interest           £4.12
 
@@ -36,25 +36,25 @@ Let's say that in our example a new rate of 1.8% comes into effect in 2016. We c
     liabilities:mortgage                £-1.14
     expenses:mortgage interest           £1.14
 
-2015-12-31 1.8% interest for £-696.07 over 245 days
-    liabilities:mortgage                £-8.41
-    expenses:mortgage interest           £8.41
+2015-12-31 1.8% interest for £-694.96 over 245 days
+    liabilities:mortgage                £-8.40
+    expenses:mortgage interest           £8.40
 
-2016-03-31 1.8% interest for £-712.64 over 90 days
-    liabilities:mortgage                £-3.15
-    expenses:mortgage interest           £3.15
+2016-03-31 1.8% interest for £-713.52 over 90 days
+    liabilities:mortgage                £-3.16
+    expenses:mortgage interest           £3.16
 
-2016-12-31 1.8% interest for £-618.85 over 275 days
-    liabilities:mortgage                £-8.37
-    expenses:mortgage interest           £8.37
+2016-12-31 1.8% interest for £-619.74 over 275 days
+    liabilities:mortgage                £-8.38
+    expenses:mortgage interest           £8.38
 
-2017-03-31 1.8% interest for £-635.16 over 89 days
+2017-03-31 1.8% interest for £-636.07 over 89 days
     liabilities:mortgage                £-2.79
     expenses:mortgage interest           £2.79
 
-2017-12-31 1.8% interest for £-540.58 over 275 days
-    liabilities:mortgage                £-7.33
-    expenses:mortgage interest           £7.33
+2017-12-31 1.8% interest for £-541.50 over 275 days
+    liabilities:mortgage                £-7.34
+    expenses:mortgage interest           £7.34
 
 ```
 

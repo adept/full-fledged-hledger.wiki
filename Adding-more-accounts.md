@@ -11,14 +11,14 @@ directory to look like this:
 import
 └── lloyds
     ├── in
-    │   ├── 12345678_20171225_0001.csv      - newly downloaded files
+    │   ├── 12345678_20171225_0001.csv      - newly downloaded CSV files
     │   ├── 12345678_20171225_0002.csv      / 
     │   ├── 99966633_20171223_1844.csv
     │   ├── 99966633_20171224_2041.csv
     │   ├── 99966633_20171224_2042.csv
     │   └── 99966633_20171224_2043.csv
     ├── csv
-    │   ├── 12345678_20171225_0001.csv      - scrubbed and cleaned
+    │   ├── 12345678_20171225_0001.csv      - scrubbed and cleaned CSV files
     │   ├── 12345678_20171225_0002.csv      /
     │   ├── 99966633_20171223_1844.csv
     │   ├── 99966633_20171224_2041.csv
@@ -43,8 +43,7 @@ However, it would not be a stretch to assume that you have moved funds
 between these accounts and each transfer would be present in _two_
 statements - once for source account and once for destination account.
 This would mean that account balances (and balance assertions) will
-not be right.
-
+not be correct.
 
 ## Let's make sure that transfers are not double-counted.
 
@@ -67,7 +66,7 @@ like this:
    assets:Lloyds:current
 ```
 
-The trick here is to make both transfers face imaginary `transfers`
+The trick here is to make both transfers face synthetic `transfers`
 account, so current account statement will contain a transaction
 moving funds from `assets:Lloyds:current` to `transfers`, and line in
 the savings account statement will generate a transaction moving funds
@@ -95,6 +94,17 @@ From the `transfers` perspective, money will move in and out, and the account wi
 
 ```
 
+We can use `hledger balance` to confirm that there are no pending transfers stuck in the `transfers` account:
+
+`$ hledger -f all.journal balance Lloyds`
+```
+             £986.93  assets:Lloyds:current
+            £1500.00  assets:Lloyds:savings
+--------------------
+            £2486.93  
+```
+
+
 This requires small changes to the rules file and conversion scripts
 that could be seen in the directory
 [04-adding-more-accounts](../tree/master/04-adding-more-accounts)
@@ -115,7 +125,7 @@ For example:
 
 **Problem**: you used to direct PayPal transactions in your main bank account to `expenses:PayPal`, but now you want to start parsing PayPal statements. How should you parse "money in" lines from PayPal files?
 
-**Solution**: change rules for you bank account to send PayPal transactions to `assets:PayPal:top-up`. Create rules for PayPal files to set `account1` on money-in transactions to `assets:PayPal:top-up` as well.
+**Solution**: change rules for you bank account to send PayPal transactions to `assets:PayPal:top-up`. Create rules for PayPal files to set `account1` on money-in transactions to `assets:PayPal:top-up` as well. The money thus move from your bank account to `assets:PayPal:top-up` (based on the bank statements), and then move from `top-up` into the actual PayPal account (based on PayPal statements)
 
 Same applies to Amazon purchases (once you start importing Amazon statements), cryptocurrency exchanges, various debit card providers (Revolut, Monzo, N26, Starling, ...) and pretty much any other account that you would fund from your primary account and which could provide its own reports/statements.
 

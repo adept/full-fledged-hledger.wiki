@@ -98,6 +98,7 @@ Lets modify `2015.journal` to include opening balances from the end of
 
 `$ cat 2015.journal`
 ```
+include commodities.journal
 include ./export/2015-opening.journal
 include ./import/lloyds/journal/99966633_20171224_2042.journal
 ```

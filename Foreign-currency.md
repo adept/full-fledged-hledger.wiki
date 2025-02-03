@@ -105,10 +105,10 @@ And now we can see our expenses in the currencies that were spent:
 ```
                £3.72  expenses:coffee
               $14.08  expenses:donations
-              £10.99  expenses:mortgage interest
+              £11.01  expenses:mortgage interest
 --------------------
               $14.08
-              £14.71  
+              £14.73  
 ```
 
 ... or in the native currency:
@@ -117,9 +117,9 @@ And now we can see our expenses in the currencies that were spent:
 ```
                £3.72  expenses:coffee
               £11.00  expenses:donations
-              £10.99  expenses:mortgage interest
+              £11.01  expenses:mortgage interest
 --------------------
-              £25.71  
+              £25.73  
 ```
 
 And that's it!

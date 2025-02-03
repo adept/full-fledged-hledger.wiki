@@ -30,10 +30,10 @@ Let's say that in our example house will cost £1000, downpayment is £150 and f
 `$ hledger -f all.journal print liabilities:mortgage 'desc:Taking'`
 ```
 2014-01-02 Taking out mortgage to buy a house for £1000 (£150 downpayment, £5 opening fee, included in mortgage, 2% rate)
-    assets:cash                     £-150
-    expenses:mortage fees              £5
+    assets:cash                  £-150.00
+    expenses:mortage fees           £5.00
     liabilities:mortgage
-    assets:house                    £1000
+    assets:house                 £1000.00
 
 ```
 
@@ -67,7 +67,7 @@ We can use `hledger-interest` for this (warning: `--source` and `--target` seman
 
 `$ hledger-interest -f 2014.journal --source='expenses:mortgage interest' --target=liabilities:mortgage --annual=0.02 --act liabilities:mortgage -q`
 ```
-2014-03-31 2% interest for £-855 over 88 days
+2014-03-31 2% interest for £-855.00 over 88 days
     liabilities:mortgage                £-4.12
     expenses:mortgage interest           £4.12
 

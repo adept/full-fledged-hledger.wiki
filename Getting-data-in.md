@@ -181,6 +181,7 @@ into your journal for the current year, lets just `include` it, so now your
 `$ cat 2017.journal`
 ```
 ;; This journal is for the current year
+include commodities.journal
 
 ;; Opening balances
 2017/01/01 opening balances
@@ -248,6 +249,7 @@ At this point, our little project looks like this:
 .
 ├── 2017.journal
 ├── all.journal
+├── commodities.journal
 ├── export
 │   ├── 2017-all.journal
 │   ├── 2017-balance-sheet.txt
@@ -271,7 +273,7 @@ At this point, our little project looks like this:
 │       └── lloyds.rules
 └── README.md
 
-6 directories, 18 files
+6 directories, 19 files
 ```
 
 ## Next steps
