@@ -56,7 +56,7 @@ Let's say that mortgage payments come out of your primary bank account and you r
     liabilities:mortgage
 
 2017-03-31 (BGC) HSBC
-    assets:Lloyds:current           £-100 = £1093.72
+    assets:Lloyds:current           £-100 = £2618.31
     liabilities:mortgage
 
 ```

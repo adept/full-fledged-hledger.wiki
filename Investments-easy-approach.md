@@ -52,7 +52,7 @@ Let's add a pension account to our setup, with periodic contributions going out 
     assets:pension:aviva
 
 2017-05-01 (BP) AVIVA
-    assets:Lloyds:current           £-100 = £986.93
+    assets:Lloyds:current           £-100 = £3222.48
     assets:pension:aviva
 
 ```

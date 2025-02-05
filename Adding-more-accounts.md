@@ -98,10 +98,10 @@ We can use `hledger balance` to confirm that there are no pending transfers stuc
 
 `$ hledger -f all.journal balance Lloyds`
 ```
-             £986.93  assets:Lloyds:current
+            £4058.83  assets:Lloyds:current
             £1500.00  assets:Lloyds:savings
 --------------------
-            £2486.93  
+            £5558.83  
 ```
 
 

@@ -50,7 +50,7 @@ TESCO GROCERIES|expenses:groceries|
 `$ hledger -f all.journal print desc:COSTA`
 ```
 2017-05-03 (BP) COSTA COFFEE  ; Regular place was closed
-    assets:Lloyds:current          £-2.43 = £984.5
+    assets:Lloyds:current          £-2.43 = £3220.05
     expenses:coffee
 
 ```

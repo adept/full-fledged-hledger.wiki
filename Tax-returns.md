@@ -42,9 +42,9 @@ How can we record this information, though? It is not a financial transaction th
 `$ hledger -f 2017.journal print p60`
 ```
 2017-04-05 2016/2017 Tax return, P60
-    (p60:gross pay)                   £26789
-    (p60:tax paid)                 £-2681.27
-    (p60:national insurance)       £-1184.02
+    (p60:gross pay)                £24732.15
+    (p60:tax paid)                 £-2744.63
+    (p60:national insurance)       £-2000.66
 
 ```
 
@@ -54,10 +54,10 @@ We would now be able to automate the checking of the P60 figures against our fin
 
 `$ hledger -f all.journal balance p60 income:employer -b 2016-04-06 -e 2017-04-06`
 ```
-          £-22923.71  income:employer
-           £26789.00  p60:gross pay
-           £-1184.02  p60:national insurance
-           £-2681.27  p60:tax paid
+          £-19986.86  income:employer
+           £24732.15  p60:gross pay
+           £-2000.66  p60:national insurance
+           £-2744.63  p60:tax paid
 --------------------
                    0  
 ```
@@ -76,11 +76,11 @@ INCOME TOTALS
 
 PAYSLIPS CHECK
 ==============
-          £-22923.71  income:employer
-           £22923.71  p60
-           £26789.00    gross pay
-           £-1184.02    national insurance
-           £-2681.27    tax paid
+          £-19986.86  income:employer
+           £19986.86  p60
+           £24732.15    gross pay
+           £-2000.66    national insurance
+           £-2744.63    tax paid
 --------------------
                    0  
 
