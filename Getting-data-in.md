@@ -127,26 +127,7 @@ Your conversion scripts will run from the directory where they
 reside, so you could refer to other files (like `lloyds.rules`) by
 their relative names.
 
-## Initial Balances
-
-Most probably your account was not opened in 2017. If your account
-already had some balance on 1st Jan 2017 (the date of the start of the downloaded statement), you will need to record this
-in your journal. As with all other manual transactions, you will put
-this one in the suitable top-level yearly file. In this case, it is `2017.journal`: 
-
-`$ hledger -f 2017.journal print 'desc:opening'`
-```
-2017-01-01 opening balances
-    assets:Lloyds:current                   = £100.00
-    equity:opening balances
-
-```
-
-Make sure you use `equity:opening balances` as this is an account that
-`hledger close` uses to generate end-of-year equity carry-over
-transactions (we will cover them later). 
-
-## Consistent formatting
+## Consistent commodity formatting
 
 Normally `hledger` tries to deduce the format for your amounts (`£1234.56` or `£1,234.56` or `£1234,56` or even `£1_234.56`) from the amounts encountered in your journals.
 However, it is a good practice to specify the format that you want via `commodity` directive.
@@ -160,10 +141,9 @@ commodity £1000.00
 
 ## Tying it all in
 
-Finally, everything is in place to convert the downloaded file
-and to `.journal`.
+In the previous section we added a bunch of manual end-of-month entries to the `2017.journal`. Lets remove all of them, leaving just the opening balance.
 
-Here is a crucial bit: instead of copying the contents of that file
+Now everything is in place to convert the downloaded file and to `.journal`. Instead of copying the contents of that file
 into your journal for the current year, lets just `include` it, so now your
  `2017.journal` will look like this:
 
@@ -189,8 +169,8 @@ regenerate all your reports. If you are keeping reports under version
 control you should be able to diff them against the previous version
 and see exactly what has changed where at a glance.
 
-You will notice that import rules put all expenses in the single
-`expenses:unknown` account (which means that they are not categorized in any way). That's fine, let's assume that you do not have
+You will notice that for now import rules put all expenses in the single
+`expenses:unknown` account (which means that they are not categorized in any way, and we are not technically getting a better visibility into our expenses). That's fine, let's assume that you do not have
 time to sort them out just now, we will do this later.
 
 ## Recap
