@@ -1,51 +1,26 @@
 > Associated directory: [02-getting-data-in](../tree/master/02-getting-data-in)
 
-## A glimpse of the future: what are we trying to achieve?
-
-We want to start small and gradually collect more and more financial information. But what does "start small" actually mean, and how we can then move forward and add more data over time?
-
-Let's try and illustrate this with a small example.
-
-What is the absolute minimum of financial tracking you can do? It would probably be taking note of your account balance now and then.
-
-You start with your main account. Normally it would be the account that you use to fund most of your day-to-day expenses. It is probably a "checking" (or "current", or "debit") card account at the bank of your choice. If you have several of them -- just pick one for now, we will deal with the rest shortly.
-
-To begin, you look at the current balance ($1230) in that account and record in in your journal:
-
-```
-YYYY-01-01  Start balance for assets:current
-   equity:opening balances     -$1230
-   assets:current              $1230
-```
-
-In a month, you've earned some money (let's say $1000), and you spent some of it. You check the balance again, and it is a $1100 now. As we are doing an absolute minimum, we woud record this as an unclassified expenditure:
-```
-YYYY-02-01  Start balance for assets:current
-   income:job                  -$1000
-   assets:current              = $1100
-   expenses:unknown
-```
-
-`Hledger` could now do some (trivial) math for you to figure out how much you spent this month. After a couple of months, you would know how much you are spending, but you would not know what you are spending it on.
-
-Next step would be to slice that monolithic slab of expenses into smaller expense categories. This could be done based on the transaction statement that you can get from your bank, but going over the statements and converting each line into a journal entry would be extemely tedious and error prone.
-
-Fortunately, `hledger` allows you to automate this.
-
 ## Getting the source data
+
+We ended previous section with recorded balances and deduced total
+expenses for a couple of months. Lets try to obtain a fuller picture
+by importing a transaction statement from bank.
 
 You would want to get CSV statements for your account covering a
 reasonable period of time. You can start small: get a statement for
 the last month or a quarter, or a calendar/fiscal year-to-date. You can always
 import older statements later (this would be covered in later
-chapters). For now, let's save that single statement in
+chapters).
+
+For now, let's say that it is a single statement covering
+year-to-date. Let's save that single statement in
 `./import/<institution name>/in`. For example, my current account was
 once with Lloyds and so their statements will go into
 `./import/lloyds/in/{filename}.csv`.
 
-From now on I will keep using Lloyds as an example, and we will start with a simple CSV statement:
+I will keep using Lloyds as an example, and we will start with a simple CSV statement:
 
-`$ cat import/lloyds/in/99966633_20171223_1844.csv`
+`$ cat import/lloyds/in/99966633_20171223_1844.csv | head -n10`
 ```
 Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Description,Debit Amount,Credit Amount,Balance,
 25/05/2017,BGC,'12-34-56,99966633,EMPLOYER INC,,903.52,4058.83
@@ -57,17 +32,6 @@ Transaction Date,Transaction Type,Sort Code,Account Number,Transaction Descripti
 07/04/2017,BP,'12-34-56,99966633,OASIS COFFEE ,2.76,,2524.52
 07/04/2017,DEB,'12-34-56,99966633,WAITROSE,92.24,,2527.28
 01/04/2017,,'12-34-56,99966633,INTEREST (NET) ,,1.21,2619.52
-31/03/2017,BGC,'12-34-56,99966633,HSBC,100,,2618.31
-25/03/2017,BGC,'12-34-56,99966633,EMPLOYER INC,,1093.72,2718.31
-12/03/2017,BP,'12-34-56,99966633,OASIS COFFEE ,2.16,,1624.59
-25/02/2017,BGC,'12-34-56,99966633,EMPLOYER INC,,900.22,1626.75
-10/02/2017,BP,'12-34-56,99966633,OASIS COFFEE ,2.76,,726.53
-05/02/2017,DEB,'12-34-56,99966633,WAITROSE,111.32,,729.29
-25/01/2017,BGC,'12-34-56,99966633,EMPLOYER INC,,800.11,840.61
-15/01/2017,BP,'12-34-56,99966633,OASIS COFFEE ,2.76,,40.50
-10/01/2017,BP,'12-34-56,99966633,OASIS COFFEE ,2.76,,43.26
-09/01/2017,DEB,'12-34-56,99966633,WAITROSE,51.22,,46.02
-05/01/2017,BP,'12-34-56,99966633,OASIS COFFEE ,2.76,,97.24
 ```
 
 ## Frequency of downloads and statement periods largely does not matter

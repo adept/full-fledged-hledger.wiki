@@ -1,5 +1,6 @@
 #!/bin/bash
 # 01
+mdsh -i Getting-started.md --work_dir ../full-fledged-hledger/01-getting-started/
 mdsh -i Getting-data-in.md --work_dir ../full-fledged-hledger/02-getting-data-in/
 mdsh -i Getting-full-history-of-the-account.md --work_dir ../full-fledged-hledger/03-getting-full-history/
 mdsh -i Adding-more-accounts.md --work_dir ../full-fledged-hledger/04-adding-more-accounts/

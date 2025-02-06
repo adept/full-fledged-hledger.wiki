@@ -49,7 +49,6 @@ By storing your records in a simple, human-readable format, plain-text accountin
 **Flexibility**
 Plain-text files can be manipulated with any text-processing tool, such as `grep`, and can be easily converted into other formats like CSV or JSON. Tools like `hledger`, `ledger`, or `beancount` enable seamless exporting of your `.journal` files into these formats, allowing you to integrate your financial data with a variety of other applications. Moreover, the openness of plain text means you can write custom scripts or small programs, both for producing and consuming your accounting data.
 
-
 # What are the key practices adopted by this setup?
 
 ## Version Control Everything and Maintain a Full "Chain of Custody"
