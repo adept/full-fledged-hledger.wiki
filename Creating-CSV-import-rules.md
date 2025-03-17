@@ -19,7 +19,7 @@ Let's start with creating a record of all unsorted transactions and
 work on reducing this list to nothing.
 
 This sounds like another report to generate, and it will take just a
-couple of lines to add it to `export.sh`:
+couple of lines to add it to `export.hs`:
 ```
 @@ -29,6 +29,7 @@ transactions      y = y++"-all.journal"
  income_expenses   y = y++"-income-expenses.txt"
