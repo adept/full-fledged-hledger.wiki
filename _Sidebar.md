@@ -15,6 +15,6 @@
 12. [File-specific CSV rules](File-specific-rules)
 13. [Tax returns](Tax-returns)
 14. [Speeding things up](Speeding-up)
-15. [Tracking commodity lost manually](Manual-lot-tracking)
+15. [Tracking commodity lots manually](Manual-lot-tracking)
 16. [Fetching prices automatically](Fetching-prices)
 17. [ChangeLog](Changelog)
