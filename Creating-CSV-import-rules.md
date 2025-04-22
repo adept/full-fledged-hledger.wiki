@@ -88,4 +88,4 @@ you did not leave any stray transactions behind.
 
 ## Next steps
 
-Let see how one can simplify the process of [maintaing lots of CSV import rules](Maintaining-CSV-rules).
+Let see how one can simplify the process of [maintaining lots of CSV import rules](Maintaining-CSV-rules).
