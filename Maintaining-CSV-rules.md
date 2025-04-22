@@ -65,7 +65,7 @@ account2  expenses:unknown
 include rules.psv
 ```
 
-Lastly, add `"rules.psv"` to the `extraDeps` of `llodys` in `export.hs`.
+Lastly, add `"rules.psv"` to the `extraDeps` of `lloyds` in `export.hs`.
 
 ```
 extraDeps file
