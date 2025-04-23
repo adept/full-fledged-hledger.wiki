@@ -89,7 +89,7 @@ exactly the final balances in all assets and liabilities accounts at
 the end of 2014. Same for 2016: it should open with the balances
 at the end of 2015 and so on.
 
-Luckily, set of reports that `export.hs` will generate for the year
+Luckily, the set of reports that `export.hs` will generate for the year
 2014 will include `export/2014-closing.journal` and
 `export/2015-opening.journal`, which we can now use.
 
