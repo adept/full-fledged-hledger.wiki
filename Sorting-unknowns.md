@@ -55,6 +55,7 @@ TESCO GROCERIES|expenses:groceries|
 
 ```
 
+See the changes in [11-sorting-unknowns](../tree/master/11-sorting-unknowns) or [diffs/10-to-11.diff](https://github.com/adept/full-fledged-hledger/wiki/tree/master/diffs/10-to-11.diff).
 
 ## Next steps
 
