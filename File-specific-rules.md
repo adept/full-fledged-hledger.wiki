@@ -117,7 +117,7 @@ a final balance of zero). These intermediate accounts could work just
 like the transfer accounts described in the chapter on [adding more
 accounts](Adding-more-accounts).
 
-See the changes in [12-file-specific-rules](../tree/master/12-file-specific-rules).
+See the changes in [12-file-specific-rules](../tree/master/12-file-specific-rules) or [diffs/11-to-12](https://github.com/adept/full-fledged-hledger/blob/master/diffs/11-to-12.diff).
 
 ## Next steps
 
