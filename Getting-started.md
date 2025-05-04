@@ -120,7 +120,7 @@ Balance changes in 2017-01-01..2017-05-31:
                        ||        0         0         0         0         0          0         0 
 ```
 
-This might be usefulalready, but I propose to immediately take it one step further. Let's say that when you record end-of-month account balance, you are also recording the salary from your payslip, like this:
+This might be useful already, but I propose to immediately take it one step further. Let's say that when you record end-of-month account balance, you are also recording the salary from your payslip, like this:
 
 `$ hledger print -f 2017.journal  'desc:End-of-month'`
 ```
