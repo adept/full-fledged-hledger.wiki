@@ -151,7 +151,7 @@ This might be useful already, but I propose to immediately take it one step furt
 
 ```
 
-`Hledger` could now do some (trivial) math to balance these transactions which will effectively compute your total spending for given month from the income and final balance:
+`hledger` could now do some (trivial) math to balance these transactions which will effectively compute your total spending for given month from the income and final balance:
 
 `$ hledger incomestatement -f 2017.journal -MAT`
 ```
