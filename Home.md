@@ -4,7 +4,7 @@ Full-Fledged Hledger is a tutorial on how to set up hledger to get:
 - data split into files by year
 - multi-source CSV imports
 - range of auto-generated reports
-- single script to update all reports when any source file change
+- single script to update all reports when any source file changes
 - full freedom to evolve and refactor your journals as you see fit
 - and more
 
